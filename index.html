@@ -14,7 +14,1139 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
+      theme: {<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business R&D Costing & Multi-User Firebase Log</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
       theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FAF8F5',
+              100: '#F4EFE8',
+              200: '#E8DFD3',
+              300: '#D6C7B4',
+            },
+            espresso: {
+              700: '#4A3B32',
+              800: '#362A23',
+              900: '#241B16',
+            },
+            terracotta: {
+              500: '#C2591D',
+              600: '#A64712',
+              700: '#87360B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F5;
+      color: #241B16;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6C7B4;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-sand-50 text-espresso-900 antialiased selection:bg-amber-200 selection:text-espresso-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-sand-200 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-terracotta-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i class="fa-solid fa-calculator text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-espresso-900 leading-tight">
+            Market R&amp;D Costing Log
+          </h1>
+          <p class="text-xs text-stone-500 hidden sm:block">
+            Multi-User Firebase Sync &bull; Unit &amp; Serving Capital Calculator
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Cloud Status & User Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Firebase Connection Pill -->
+        <div id="connectionStatusPill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+          <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="connectionText">Connecting Firebase...</span>
+        </div>
+
+        <!-- Firebase Project Config Button -->
+        <button
+          id="openConfigHeaderBtn"
+          type="button"
+          title="Configure Firebase Project Settings"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-sand-100 text-stone-700 border border-sand-200 text-xs font-semibold shadow-2xs transition active:scale-95"
+        >
+          <i class="fa-solid fa-gear text-amber-700"></i>
+          <span class="hidden md:inline">Firebase Config</span>
+        </button>
+
+        <!-- Sign Out Button (Visible when authenticated) -->
+        <button
+          id="signOutHeaderBtn"
+          type="button"
+          class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition active:scale-95"
+        >
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MULTI-USER SIGN IN / SIGN UP PORTAL (Shown when logged out)    -->
+  <!-- ===================================================================== -->
+  <section id="authGateView" class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-sand-200 shadow-lg overflow-hidden">
+      <!-- Top Decorative Header -->
+      <div class="bg-gradient-to-br from-espresso-900 via-espresso-800 to-terracotta-700 px-6 py-6 text-white">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-amber-200 text-[11px] font-bold mb-3">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Real-Time Cloud Firestore Sync</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+          R&amp;D Team Access Portal
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-200 mt-1 leading-relaxed">
+          Sign in or create an account to log supermarket prices, snap product photos, and sync automatically across all your devices.
+        </p>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Missing Firebase Config Warning Banner (Shown only if MY_FIREBASE_CONFIG is null & no saved config) -->
+        <div id="missingConfigBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950 space-y-2">
+          <div class="flex items-start gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
+            <div>
+              <p class="font-extrabold">Firebase Config Not Set Yet</p>
+              <p class="text-amber-900/90 mt-0.5 leading-relaxed">
+                Paste your <code class="font-mono bg-amber-100 px-1 rounded">firebaseConfig</code> inside <code class="font-mono bg-amber-100 px-1 rounded">index.html</code> (line 575) or click below to connect your project right now.
+              </p>
+            </div>
+          </div>
+          <button
+            id="bannerOpenConfigBtn"
+            type="button"
+            class="w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition"
+          >
+            <i class="fa-solid fa-plug mr-1"></i>Paste Firebase Config Now
+          </button>
+        </div>
+
+        <!-- Auth Mode Switcher Tabs (Sign In vs Sign Up) -->
+        <div class="grid grid-cols-2 p-1 rounded-2xl bg-sand-100 border border-sand-200">
+          <button
+            id="tabSignInBtn"
+            type="button"
+            class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-espresso-900 shadow-2xs transition"
+          >
+            Sign In
+          </button>
+          <button
+            id="tabSignUpBtn"
+            type="button"
+            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-espresso-900 transition"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <!-- Inline Auth Alert Banner -->
+        <div id="authErrorBanner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 flex items-start gap-2">
+          <i class="fa-solid fa-circle-exclamation text-red-600 mt-0.5 shrink-0"></i>
+          <span id="authErrorText" class="leading-relaxed"></span>
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <form id="signInForm" class="space-y-4">
+          <div>
+            <label for="signInEmail" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              Email Address
+            </label>
+            <div class="relative">
+              <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+              <input
+                id="signInEmail"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="researcher@business.com"
+                class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="signInPassword" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+              <input
+                id="signInPassword"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                class="w-full pl-10 pr-10 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+              />
+              <button
+                type="button"
+                data-toggle-pwd="signInPassword"
+                aria-label="Toggle password visibility"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-espresso-800 p-1"
+              >
+                <i class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="signInSubmitBtn"
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-600 to-terracotta-600 hover:from-amber-700 hover:to-terracotta-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98 flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Sign In to Workspace</span>
+          </button>
+        </form>
+
+        <!-- SIGN UP (CREATE ACCOUNT) FORM -->
+        <form id="signUpForm" class="hidden space-y-4">
+          <div>
+            <label for="signUpName" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              Researcher / Staff Name
+            </label>
+            <div class="relative">
+              <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+              <input
+                id="signUpName"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="e.g., Sarah Tan"
+                class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="signUpEmail" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              Email Address
+            </label>
+            <div class="relative">
+              <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+              <input
+                id="signUpEmail"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="sarah@business.com"
+                class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="signUpPassword" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              Create Password <span class="text-stone-400 font-normal normal-case">(min. 6 characters)</span>
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+              <input
+                id="signUpPassword"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="Choose a secure password"
+                class="w-full pl-10 pr-10 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+              />
+              <button
+                type="button"
+                data-toggle-pwd="signUpPassword"
+                aria-label="Toggle password visibility"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-espresso-800 p-1"
+              >
+                <i class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="signUpSubmitBtn"
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-600 to-terracotta-600 hover:from-amber-700 hover:to-terracotta-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98 flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Create Account &amp; Enter</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="relative flex items-center py-1">
+          <div class="grow border-t border-sand-200"></div>
+          <span class="shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-stone-400">Or Quick Access</span>
+          <div class="grow border-t border-sand-200"></div>
+        </div>
+
+        <!-- Instant Guest / Team Access Button -->
+        <button
+          id="guestAccessBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-900 border border-sand-300 font-bold text-xs sm:text-sm transition active:scale-98 flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-bolt text-amber-600"></i>
+          <span>Continue with Quick Guest Access</span>
+        </button>
+
+        <p class="text-[11px] text-center text-stone-500 leading-relaxed">
+          Tip: Sign in with the same email on your phone and computer—or use separate team accounts—to sync all logged supermarket entries in real time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AUTHENTICATED MULTI-USER R&D DASHBOARD                        -->
+  <!-- ===================================================================== -->
+  <main id="dashboardView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Authenticated User Identity & Sync Scope Bar -->
+    <section class="bg-white rounded-2xl border border-sand-200 shadow-2xs p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-base shrink-0">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="activeUserName" class="text-sm sm:text-base font-extrabold text-espresso-900 truncate">
+              Researcher
+            </span>
+            <span id="activeUserEmailBadge" class="px-2 py-0.5 rounded-full bg-sand-100 text-stone-700 text-[11px] font-semibold truncate">
+              email@domain.com
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-1 text-[11px] text-stone-500">
+            <span class="font-semibold">User ID:</span>
+            <code id="activeFullUserId" class="font-mono text-[11px] bg-sand-50 px-1.5 py-0.5 rounded border border-sand-200 text-espresso-800 break-all">
+              loading...
+            </code>
+            <button
+              id="copyUserIdBtn"
+              type="button"
+              title="Copy full User ID"
+              class="p-1 text-stone-400 hover:text-amber-700 transition shrink-0"
+            >
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sync Scope Switcher (Shared Team Feed vs Private Account Log) -->
+      <div class="flex items-center gap-2 bg-sand-100 p-1 rounded-xl border border-sand-200 self-start md:self-auto shrink-0">
+        <button
+          id="scopeSharedBtn"
+          type="button"
+          class="px-3 py-2 rounded-lg text-xs font-extrabold bg-white text-espresso-900 shadow-2xs transition flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-users text-amber-600"></i>
+          <span>Shared Team Sync</span>
+        </button>
+        <button
+          id="scopePrivateBtn"
+          type="button"
+          class="px-3 py-2 rounded-lg text-xs font-bold text-stone-600 hover:text-espresso-900 transition flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-user-lock text-stone-500"></i>
+          <span>My Private Log</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Top KPI Summary Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl border border-sand-200 p-4 shadow-2xs">
+        <div class="flex items-center justify-between text-stone-500 text-xs font-semibold mb-1">
+          <span>Logged Products</span>
+          <i class="fa-solid fa-clipboard-list text-amber-600"></i>
+        </div>
+        <div id="statTotalEntries" class="text-2xl font-extrabold text-espresso-900">0</div>
+        <div id="statScopeSubtitle" class="text-[11px] text-stone-500 mt-0.5">Synced across all devices</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-2xs">
+        <div class="flex items-center justify-between text-emerald-700 text-xs font-semibold mb-1">
+          <span>Lowest Serving Cost</span>
+          <i class="fa-solid fa-award text-emerald-600"></i>
+        </div>
+        <div id="statLowestServing" class="text-2xl font-extrabold text-emerald-700">RM 0.00</div>
+        <div id="statLowestMarket" class="text-[11px] text-emerald-700/80 font-medium mt-0.5 truncate">No entries yet</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-sand-200 p-4 shadow-2xs">
+        <div class="flex items-center justify-between text-stone-500 text-xs font-semibold mb-1">
+          <span>Avg. Serving Capital</span>
+          <i class="fa-solid fa-chart-simple text-amber-600"></i>
+        </div>
+        <div id="statAvgServing" class="text-2xl font-extrabold text-espresso-900">RM 0.00</div>
+        <div class="text-[11px] text-stone-500 mt-0.5">Across logged items</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-sand-200 p-4 shadow-2xs">
+        <div class="flex items-center justify-between text-stone-500 text-xs font-semibold mb-1">
+          <span>Supermarkets Visited</span>
+          <i class="fa-solid fa-store text-amber-600"></i>
+        </div>
+        <div id="statMarketsCount" class="text-2xl font-extrabold text-espresso-900">0 / 6</div>
+        <div class="text-[11px] text-stone-500 mt-0.5">Locations benchmarked</div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Grid: Entry Form (Left) + Comparison Log (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: R&D Product & Costing Form -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-sand-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between gap-2 border-b border-sand-100 pb-3.5">
+          <div>
+            <h2 id="formTitle" class="text-lg font-extrabold text-espresso-900 flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle text-amber-600"></i>
+              <span>Log Market Research</span>
+            </h2>
+            <p class="text-xs text-stone-500 mt-0.5">Enter supermarket price, pack size &amp; photo</p>
+          </div>
+          <button
+            id="fillMantouBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition active:scale-95 shrink-0"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Mantou Demo
+          </button>
+        </div>
+
+        <form id="rdEntryForm" class="space-y-4">
+          <input type="hidden" id="editingEntryId" value="" />
+
+          <!-- 1. Supermarket Location -->
+          <div>
+            <label for="supermarketSelect" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              1. Supermarket Location <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="supermarketSelect"
+              required
+              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+            >
+              <option value="">-- Select Supermarket --</option>
+              <option value="FARLEY SUPERMARKET">FARLEY SUPERMARKET</option>
+              <option value="EMART TAMAN BERLIAN">EMART TAMAN BERLIAN</option>
+              <option value="EMART SUMMER MALL">EMART SUMMER MALL</option>
+              <option value="H&L AIMAN MALL">H&amp;L AIMAN MALL</option>
+              <option value="EVERWIN">EVERWIN</option>
+              <option value="EVERRISE">EVERRISE</option>
+            </select>
+
+            <!-- Quick-Tap Supermarket Pills -->
+            <div id="supermarketQuickPills" class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" data-market="FARLEY SUPERMARKET" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Farley</button>
+              <button type="button" data-market="EMART TAMAN BERLIAN" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Emart Tmn Berlian</button>
+              <button type="button" data-market="EMART SUMMER MALL" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Emart Summer Mall</button>
+              <button type="button" data-market="H&L AIMAN MALL" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">H&amp;L Aiman</button>
+              <button type="button" data-market="EVERWIN" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Everwin</button>
+              <button type="button" data-market="EVERRISE" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Everrise</button>
+            </div>
+          </div>
+
+          <!-- 2. Product Name -->
+          <div>
+            <label for="productNameInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              2. Product Name <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="productNameInput"
+              type="text"
+              required
+              placeholder="e.g., Frozen Mantou (16 pcs)"
+              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+            />
+          </div>
+
+          <!-- 3. Product Picture (Phone Camera / Live Viewfinder / Gallery) -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              3. Product Picture (Phone Camera)
+            </label>
+
+            <input id="cameraFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <input id="galleryFileInput" type="file" accept="image/*" class="hidden" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button
+                id="openPhoneCameraBtn"
+                type="button"
+                class="sm:col-span-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-espresso-800 hover:bg-espresso-900 text-white text-xs font-bold shadow-2xs transition active:scale-95"
+              >
+                <i class="fa-solid fa-camera text-amber-400 text-sm"></i>
+                <span>Open Phone Camera</span>
+              </button>
+
+              <button
+                id="chooseGalleryBtn"
+                type="button"
+                class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-800 border border-sand-300 text-xs font-bold transition active:scale-95"
+              >
+                <i class="fa-regular fa-image"></i>
+                <span>Gallery</span>
+              </button>
+            </div>
+
+            <div class="mt-1.5 flex justify-end">
+              <button
+                id="liveViewfinderBtn"
+                type="button"
+                class="text-[11px] font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-2"
+              >
+                <i class="fa-solid fa-video mr-1"></i>Use Live Camera Viewfinder
+              </button>
+            </div>
+
+            <!-- Captured Image Preview Card -->
+            <div id="photoPreviewContainer" class="hidden mt-3 relative rounded-xl overflow-hidden border border-sand-300 bg-sand-100">
+              <img
+                id="photoPreviewImg"
+                src=""
+                alt="Captured product preview"
+                class="w-full h-44 object-cover cursor-zoom-in"
+              />
+              <div class="absolute bottom-2 right-2 flex items-center gap-1.5">
+                <button
+                  id="retakePhotoBtn"
+                  type="button"
+                  class="px-2.5 py-1.5 rounded-lg bg-black/75 hover:bg-black text-white text-xs font-semibold transition"
+                >
+                  <i class="fa-solid fa-camera-rotate mr-1"></i>Retake
+                </button>
+                <button
+                  id="removePhotoBtn"
+                  type="button"
+                  class="px-2.5 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white text-xs font-semibold transition"
+                >
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 & 5. Price & Amount per Package -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="productPriceInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+                4. Package Price (RM) <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-stone-500">RM</span>
+                <input
+                  id="productPriceInput"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  required
+                  placeholder="5.00"
+                  class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-bold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="packageAmountInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+                5. Amount / Pack <span class="text-red-500">*</span>
+              </label>
+              <div class="flex rounded-xl border border-sand-300 bg-sand-50 overflow-hidden focus-within:ring-2 focus-within:ring-amber-500 focus-within:bg-white">
+                <input
+                  id="packageAmountInput"
+                  type="number"
+                  step="any"
+                  min="0.01"
+                  required
+                  placeholder="16"
+                  class="w-full px-3.5 py-3 bg-transparent text-sm font-bold text-espresso-900 focus:outline-none"
+                />
+                <select
+                  id="unitTagSelect"
+                  aria-label="Measurement unit"
+                  class="px-2.5 py-3 bg-sand-100 border-l border-sand-300 text-xs font-bold text-espresso-800 focus:outline-none"
+                >
+                  <option value="pcs">pcs</option>
+                  <option value="g">g</option>
+                  <option value="ml">ml</option>
+                  <option value="packs">packs</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Serving Size -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="servingAmountInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800">
+                6. Amount per Serving <span class="text-red-500">*</span>
+              </label>
+              <span class="text-[11px] text-stone-500">Default: 8 mantou / serving</span>
+            </div>
+            <input
+              id="servingAmountInput"
+              type="number"
+              step="any"
+              min="0.01"
+              value="8"
+              required
+              placeholder="8"
+              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-bold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+            />
+          </div>
+
+          <!-- Optional Research Notes -->
+          <div>
+            <label for="notesInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              R&amp;D Notes (Optional)
+            </label>
+            <input
+              id="notesInput"
+              type="text"
+              placeholder="e.g., Brand name, promo tag, size comparison..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+            />
+          </div>
+
+          <!-- Live Automated Calculation Box -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-sand-100 border border-amber-200/90 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt text-amber-600"></i>
+                Live Cost Breakdown
+              </span>
+              <span id="liveFormulaHint" class="text-[11px] font-medium text-stone-600">
+                Enter price &amp; quantity
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white rounded-xl p-3 border border-amber-200/60 shadow-2xs">
+                <div class="text-[11px] font-semibold text-stone-500">Price per 1 <span id="liveUnitLabel1">pcs</span></div>
+                <div id="liveUnitCostDisplay" class="text-lg sm:text-xl font-extrabold text-espresso-900 mt-0.5">
+                  RM 0.00
+                </div>
+                <div id="liveUnitFormula" class="text-[10px] text-stone-400 mt-0.5 truncate">Price &divide; Pack Qty</div>
+              </div>
+
+              <div class="bg-emerald-50/90 rounded-xl p-3 border border-emerald-200 shadow-2xs">
+                <div class="text-[11px] font-bold text-emerald-800">
+                  Capital / Serving (<span id="liveServingLabel">8</span> <span id="liveUnitLabel2">pcs</span>)
+                </div>
+                <div id="liveServingCostDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">
+                  RM 0.00
+                </div>
+                <div id="liveServingFormula" class="text-[10px] text-emerald-700/80 mt-0.5 truncate">Unit Cost &times; Serving</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Submit & Cancel Buttons -->
+          <div class="flex items-center gap-2 pt-1">
+            <button
+              id="submitEntryBtn"
+              type="submit"
+              class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-600 to-terracotta-600 hover:from-amber-700 hover:to-terracotta-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98 flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span id="submitBtnLabel">Save to Cloud Firestore</span>
+            </button>
+
+            <button
+              id="cancelEditBtn"
+              type="button"
+              class="hidden py-3.5 px-4 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm transition"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: Logged Research & Supermarket Comparison -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-sand-200 shadow-2xs p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-espresso-900 flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-amber-600"></i>
+              <span>Supermarket Price Comparison</span>
+            </h2>
+
+            <button
+              id="exportCsvBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-800 border border-sand-300 text-xs font-bold transition active:scale-95"
+            >
+              <i class="fa-solid fa-file-csv text-emerald-700"></i>
+              <span>Export CSV</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search product or researcher..."
+                class="w-full pl-8 pr-3 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+              />
+            </div>
+
+            <select
+              id="filterSupermarketSelect"
+              aria-label="Filter by supermarket"
+              class="w-full px-3 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+            >
+              <option value="ALL">All Supermarkets</option>
+              <option value="FARLEY SUPERMARKET">FARLEY SUPERMARKET</option>
+              <option value="EMART TAMAN BERLIAN">EMART TAMAN BERLIAN</option>
+              <option value="EMART SUMMER MALL">EMART SUMMER MALL</option>
+              <option value="H&L AIMAN MALL">H&amp;L AIMAN MALL</option>
+              <option value="EVERWIN">EVERWIN</option>
+              <option value="EVERRISE">EVERRISE</option>
+            </select>
+
+            <select
+              id="sortSelect"
+              aria-label="Sort entries"
+              class="w-full px-3 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+            >
+              <option value="newest">Sort: Newest First</option>
+              <option value="servingAsc">Sort: Lowest Serving Capital</option>
+              <option value="unitAsc">Sort: Lowest Unit Price</option>
+              <option value="priceAsc">Sort: Lowest Pack Price</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Persistent Firestore Diagnostic Banner (Shown if Rules block writes or DB isn't created yet) -->
+        <div id="firestoreDiagBanner" class="hidden rounded-2xl bg-red-50 border border-red-200 p-4 text-xs text-red-900 space-y-2.5">
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-triangle-exclamation text-red-600 text-sm mt-0.5 shrink-0"></i>
+            <div class="space-y-1 flex-1">
+              <p id="firestoreDiagTitle" class="font-extrabold text-red-950">Cloud Firestore Write Not Confirmed</p>
+              <p id="firestoreDiagMessage" class="leading-relaxed text-red-900/90">
+                Your entries are not reaching Firestore servers yet. Make sure you clicked <strong>Create database</strong> in Firebase Console &rarr; Firestore Database and published the Security Rules.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              id="copyFirestoreRulesBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-[11px] transition inline-flex items-center gap-1.5"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Firestore Security Rules</span>
+            </button>
+            <button
+              id="dismissFirestoreDiagBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-red-100 text-red-800 border border-red-200 font-bold text-[11px] transition"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+
+        <!-- Entries List Container -->
+        <div id="entriesList" class="space-y-3"></div>
+
+        <!-- Empty State Card -->
+        <div id="emptyStateCard" class="hidden bg-white rounded-2xl border border-dashed border-sand-300 p-8 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl">
+            <i class="fa-solid fa-basket-shopping"></i>
+          </div>
+          <h3 class="text-base font-extrabold text-espresso-900">No Cloud Entries Yet</h3>
+          <p class="text-xs text-stone-500 max-w-sm mx-auto leading-relaxed">
+            Log your first product price and photo from Farley, Emart, H&amp;L, Everwin, or Everrise—it will sync immediately across all signed-in devices.
+          </p>
+          <button
+            id="emptyMantouCta"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-2xs transition"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Try Mantou Example (RM 5.00 / 16 pcs)</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Live Camera Viewfinder Modal -->
+  <div id="cameraModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+    <div class="bg-espresso-900 rounded-2xl border border-stone-700 max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 flex items-center justify-between border-b border-stone-800 text-white">
+        <span class="text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-camera text-amber-400"></i>
+          <span>Live Product Camera</span>
+        </span>
+        <button id="closeCameraBtn" type="button" class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="relative bg-black aspect-[4/3] flex items-center justify-center">
+        <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+      </div>
+
+      <div class="p-4 flex items-center justify-center bg-espresso-900">
+        <button
+          id="captureShutterBtn"
+          type="button"
+          class="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-espresso-900 font-extrabold text-sm shadow-lg flex items-center gap-2 transition active:scale-95"
+        >
+          <i class="fa-solid fa-circle-dot"></i>
+          <span>Snap Product Photo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Project Configuration Modal -->
+  <div id="firebaseConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-sand-200 max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-espresso-900 flex items-center gap-2">
+          <i class="fa-solid fa-database text-amber-600"></i>
+          <span>Cloud Firestore Connection Settings</span>
+        </h3>
+        <button id="closeConfigModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-sand-100 text-stone-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="activeProjectBanner" class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-amber-600"></i>
+        <span id="activeProjectText">No Firebase project configured yet</span>
+      </div>
+
+      <p class="text-xs text-stone-600 leading-relaxed">
+        Paste your Firebase Web App <code class="px-1.5 py-0.5 rounded bg-sand-100 font-mono text-[11px]">firebaseConfig</code> (JSON or JavaScript snippet) below to connect directly to your Firebase project:
+      </p>
+
+      <textarea
+        id="customConfigTextarea"
+        rows="6"
+        placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
+        class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 font-mono text-xs text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+      ></textarea>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button
+          id="resetDefaultConfigBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold"
+        >
+          Reset Default
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="cancelConfigBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold"
+          >
+            Close
+          </button>
+          <button
+            id="saveCustomConfigBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold"
+          >
+            Save &amp; Connect
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div id="photoLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4">
+    <div class="relative max-w-2xl w-full bg-espresso-900 rounded-2xl overflow-hidden border border-stone-700 shadow-2xl">
+      <div class="px-4 py-3 flex items-center justify-between bg-espresso-900 text-white border-b border-stone-800">
+        <div class="truncate pr-4">
+          <h4 id="lightboxTitle" class="text-sm font-bold truncate">Product Photo</h4>
+          <p id="lightboxSubtitle" class="text-xs text-stone-400 truncate"></p>
+        </div>
+        <button id="closeLightboxBtn" type="button" class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-white flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="Full size product photo" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Dialog -->
+  <div id="confirmDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-sand-200 max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h3 id="confirmDialogTitle" class="text-base font-extrabold text-espresso-900">Delete Entry?</h3>
+          <p id="confirmDialogMessage" class="text-xs text-stone-600 mt-1 leading-relaxed">
+            This research item will be permanently deleted from Cloud Firestore.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">
+          Cancel
+        </button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- Firebase Authentication & Cloud Firestore Module Script -->
+  <script type="module">
+    // ===================================================================
+    // PASTE YOUR FIREBASE CONFIG HERE (Replace `null` with { apiKey: ... }):
+    // ===================================================================
+    const MY_FIREBASE_CONFIG = null;
+
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signInAnonymously,
+      signInWithCustomToken,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    function initializeAppModule() {
+// ... existing code ... -->
+          firebaseApp = initializeApp(resolved.config);
+          auth = getAuth(firebaseApp);
+          try {
+            db = initializeFirestore(firebaseApp, {
+              localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+            });
+          } catch {
+            db = getFirestore(firebaseApp);
+          }
+
+          if (activeBanner) {
+// ... existing code ... -->
+      // Real-Time Firestore Listener with Server-Confirmation Metadata
+      function subscribeToFirestoreEntries() {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+
+        const colRef = getActiveEntriesCollectionRef();
+        if (!colRef) return;
+
+        unsubscribeSnapshot = onSnapshot(
+          colRef,
+          { includeMetadataChanges: true },
+          (snapshot) => {
+            const loaded = [];
+            let anyPending = false;
+            snapshot.forEach((docSnap) => {
+              const pending = docSnap.metadata.hasPendingWrites;
+              if (pending) anyPending = true;
+              loaded.push({ id: docSnap.id, _pendingWrite: pending, ...docSnap.data() });
+            });
+            allEntries = loaded;
+            if (!anyPending && loaded.length > 0) {
+              hideFirestoreDiagBanner();
+            }
+            renderEntriesAndStats();
+          },
+          (err) => {
+            console.error("Firestore snapshot error:", err);
+            if (err?.code === "permission-denied") {
+              showFirestoreDiagBanner(
+                "Firestore Permission Denied (Rules Blocking Data)",
+                "Firebase blocked reading/writing because your Firestore Security Rules are still locked. Click 'Copy Firestore Security Rules' below and paste them into Firebase Console → Firestore Database → Rules → Publish."
+              );
+            } else {
+              showFirestoreDiagBanner(
+                "Cloud Firestore Sync Error",
+                (err?.message || "Unable to connect to Firestore.") + " Verify that Firestore Database is created in Firebase Console."
+              );
+            }
+          }
+        );
+      }
+
+      function showFirestoreDiagBanner(title, message) {
+        const banner = document.getElementById("firestoreDiagBanner");
+        const titleEl = document.getElementById("firestoreDiagTitle");
+        const msgEl = document.getElementById("firestoreDiagMessage");
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = message;
+        if (banner) banner.classList.remove("hidden");
+      }
+
+      function hideFirestoreDiagBanner() {
+        const banner = document.getElementById("firestoreDiagBanner");
+        if (banner) banner.classList.add("hidden");
+      }
+
+      // Live Costing Calculator
+// ... existing code ... -->
+            const loggedBy = escapeHtml(item.createdByName || "Researcher");
+            const dateStr = item.createdAt
+              ? new Date(item.createdAt).toLocaleDateString("en-MY", { day: "2-digit", month: "short", year: "numeric" })
+              : "";
+            const syncBadgeHtml = item._pendingWrite
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800" title="Waiting for Firebase server confirmation"><i class="fa-solid fa-rotate fa-spin"></i> Syncing...</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200" title="Confirmed saved on Cloud Firestore"><i class="fa-solid fa-cloud-check"></i> Saved in Cloud</span>`;
+
+            const photoHtml = item.photoDataUrl
+// ... existing code ... -->
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">
+                        <i class="fa-solid fa-store text-[10px]"></i>
+                        ${escapeHtml(item.supermarket)}
+                      </span>
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        ${syncBadgeHtml}
+                        ${isBest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-trophy"></i> Lowest Serving Cost</span>` : ""}
+                      </div>
+                    </div>
+
+                    <h3 class="text-sm sm:text-base font-extrabold text-espresso-900 mt-1.5 truncate">
+// ... existing code ... -->
+        const submitBtn = document.getElementById("submitEntryBtn");
+        if (submitBtn) submitBtn.disabled = true;
+
+        // Warn if Firestore server takes >5s to acknowledge (usually means DB not created or network blocked)
+        const slowWriteTimer = setTimeout(() => {
+          showFirestoreDiagBanner(
+            "Still Waiting for Firebase Server Confirmation...",
+            "Your entry is cached locally, but Firebase hasn't confirmed it yet. Check that Firestore Database is created in Firebase Console (Build → Firestore Database) and no ad-blocker is blocking firestore.googleapis.com."
+          );
+        }, 5000);
+
+        try {
+          await setDoc(doc(colRef, docId), payload);
+          clearTimeout(slowWriteTimer);
+          hideFirestoreDiagBanner();
+          showToast(editingId ? "Cloud entry updated & confirmed!" : "Confirmed saved in Cloud Firestore!", "success");
+          resetEntryForm();
+        } catch (err) {
+          clearTimeout(slowWriteTimer);
+          console.error("Firestore save error:", err);
+          if (err?.code === "permission-denied") {
+            showFirestoreDiagBanner(
+              "Save Rejected: Firestore Permission Denied",
+              "Firebase rejected saving this entry because your Firestore Security Rules are blocking writes. Click 'Copy Firestore Security Rules' above and publish them in Firebase Console → Firestore Database → Rules."
+            );
+          } else {
+            showFirestoreDiagBanner(
+              "Cloud Save Failed",
+              err?.message || "Unable to write to Firestore. Verify your Firestore Database is created."
+            );
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      // Copy Firestore Rules & Dismiss Diagnostic Banner
+      bindEvent("copyFirestoreRulesBtn", "click", async () => {
+        const rulesSnippet = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data/{collection}/{docId} {
+      allow read, write: if request.auth != null;
+    }
+    match /artifacts/{appId}/users/{userId}/{collection}/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}`;
+        try {
+          await navigator.clipboard.writeText(rulesSnippet);
+          showToast("Firestore Security Rules copied! Paste & Publish in Firebase Console.", "success");
+        } catch {
+          showToast("Could not copy automatically. Copy the rules from our guide.", "error");
+        }
+      });
+
+      bindEvent("dismissFirestoreDiagBtn", "click", hideFirestoreDiagBanner);
+
+      // Filter & Search Listeners
+// ... existing code ... -->
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -1350,7 +2482,7 @@
           if (servingFormulaEl) servingFormulaEl.textContent = `RM ${unitCost.toFixed(4)} × ${servingAmt} ${unitTag}`;
           if (hintEl) hintEl.textContent = "Calculated automatically";
         } else {
-          if (unitCostEl) unitCostEl.textContent = "RM 0.0000";
+          if (unitCostEl) unitCostEl.textContent = "RM 0.00";
           if (servingCostEl) servingCostEl.textContent = "RM 0.00";
           if (unitFormulaEl) unitFormulaEl.textContent = "Price ÷ Pack Qty";
           if (servingFormulaEl) servingFormulaEl.textContent = "Unit Cost × Serving";
