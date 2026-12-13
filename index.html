@@ -3,23 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business R&D Costing & Multi-User Firebase Log</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business R&D Costing & Multi-User Firebase Log</title>
+  <title>Business R&amp;D Costing &amp; Multi-User Firebase Log</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -149,14 +133,14 @@
       </div>
 
       <div class="p-6 space-y-5">
-        <!-- Missing Firebase Config Warning Banner (Shown only if MY_FIREBASE_CONFIG is null & no saved config) -->
+        <!-- Missing Firebase Config Warning Banner -->
         <div id="missingConfigBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950 space-y-2">
           <div class="flex items-start gap-2">
             <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
             <div>
               <p class="font-extrabold">Firebase Config Not Set Yet</p>
               <p class="text-amber-900/90 mt-0.5 leading-relaxed">
-                Paste your <code class="font-mono bg-amber-100 px-1 rounded">firebaseConfig</code> inside <code class="font-mono bg-amber-100 px-1 rounded">index.html</code> (line 575) or click below to connect your project right now.
+                Paste your <code class="font-mono bg-amber-100 px-1 rounded">firebaseConfig</code> inside <code class="font-mono bg-amber-100 px-1 rounded">index.html</code> (at <code class="font-mono bg-amber-100 px-1 rounded">MY_FIREBASE_CONFIG</code>) or click below to connect your project right now.
               </p>
             </div>
           </div>
@@ -484,16 +468,6 @@
               <option value="EVERWIN">EVERWIN</option>
               <option value="EVERRISE">EVERRISE</option>
             </select>
-
-            <!-- Quick-Tap Supermarket Pills -->
-            <div id="supermarketQuickPills" class="flex flex-wrap gap-1.5 mt-2">
-              <button type="button" data-market="FARLEY SUPERMARKET" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Farley</button>
-              <button type="button" data-market="EMART TAMAN BERLIAN" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Emart Tmn Berlian</button>
-              <button type="button" data-market="EMART SUMMER MALL" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Emart Summer Mall</button>
-              <button type="button" data-market="H&L AIMAN MALL" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">H&amp;L Aiman</button>
-              <button type="button" data-market="EVERWIN" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Everwin</button>
-              <button type="button" data-market="EVERRISE" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Everrise</button>
-            </div>
           </div>
 
           <!-- 2. Product Name -->
@@ -520,6 +494,16 @@
             <input id="galleryFileInput" type="file" accept="image/*" class="hidden" />
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <!-- 3. Product Picture (Phone Camera / Gallery) -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
+              3. Product Picture (Phone Camera)
+            </label>
+
+            <input id="cameraFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <input id="galleryFileInput" type="file" accept="image/*" class="hidden" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 id="openPhoneCameraBtn"
                 type="button"
@@ -535,17 +519,7 @@
                 class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-800 border border-sand-300 text-xs font-bold transition active:scale-95"
               >
                 <i class="fa-regular fa-image"></i>
-                <span>Gallery</span>
-              </button>
-            </div>
-
-            <div class="mt-1.5 flex justify-end">
-              <button
-                id="liveViewfinderBtn"
-                type="button"
-                class="text-[11px] font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-2"
-              >
-                <i class="fa-solid fa-video mr-1"></i>Use Live Camera Viewfinder
+                <span>Choose from Gallery</span>
               </button>
             </div>
 
@@ -769,7 +743,7 @@
           </div>
         </div>
 
-        <!-- Persistent Firestore Diagnostic Banner (Shown if Rules block writes or DB isn't created yet) -->
+        <!-- Persistent Firestore Diagnostic Banner -->
         <div id="firestoreDiagBanner" class="hidden rounded-2xl bg-red-50 border border-red-200 p-4 text-xs text-red-900 space-y-2.5">
           <div class="flex items-start gap-2.5">
             <i class="fa-solid fa-triangle-exclamation text-red-600 text-sm mt-0.5 shrink-0"></i>
@@ -823,36 +797,6 @@
       </section>
     </div>
   </main>
-
-  <!-- Live Camera Viewfinder Modal -->
-  <div id="cameraModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
-    <div class="bg-espresso-900 rounded-2xl border border-stone-700 max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="px-4 py-3 flex items-center justify-between border-b border-stone-800 text-white">
-        <span class="text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-camera text-amber-400"></i>
-          <span>Live Product Camera</span>
-        </span>
-        <button id="closeCameraBtn" type="button" class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="relative bg-black aspect-[4/3] flex items-center justify-center">
-        <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
-      </div>
-
-      <div class="p-4 flex items-center justify-center bg-espresso-900">
-        <button
-          id="captureShutterBtn"
-          type="button"
-          class="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-espresso-900 font-extrabold text-sm shadow-lg flex items-center gap-2 transition active:scale-95"
-        >
-          <i class="fa-solid fa-circle-dot"></i>
-          <span>Snap Product Photo</span>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Firebase Project Configuration Modal -->
   <div id="firebaseConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
@@ -990,7 +934,230 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     function initializeAppModule() {
-// ... existing code ... -->
+      const APP_ID = typeof __app_id !== "undefined" ? __app_id : "market-rd-costing-app";
+      const CONFIG_STORAGE_KEY = "rd_custom_firebase_config_v2";
+      const TOTAL_SUPERMARKETS = 6;
+
+      // Application State
+      let firebaseApp = null;
+      let auth = null;
+      let db = null;
+      let currentUser = null;
+      let syncScope = "shared"; // 'shared' (multi-user team feed) or 'private' (user-specific log)
+      let allEntries = [];
+      let currentPhotoDataUrl = "";
+      let activeMediaStream = null;
+      let unsubscribeSnapshot = null;
+      let unsubscribeAuth = null;
+
+      // Safe Event Binding Helper
+      function bindEvent(id, eventName, handler) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener(eventName, handler);
+        }
+      }
+
+      // Safe Storage Helpers (only for storing optional custom Firebase config override)
+      function readSavedConfig() {
+        try {
+          return window.localStorage.getItem(CONFIG_STORAGE_KEY);
+        } catch {
+          return null;
+        }
+      }
+
+      function writeSavedConfig(val) {
+        try {
+          if (val) {
+            window.localStorage.setItem(CONFIG_STORAGE_KEY, val);
+          } else {
+            window.localStorage.removeItem(CONFIG_STORAGE_KEY);
+          }
+        } catch {
+          // Ignore storage restrictions
+        }
+      }
+
+      // Toast Notification Utility
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+
+        const toast = document.createElement("div");
+        const colorMap = {
+          success: "bg-emerald-900 text-white border-emerald-700",
+          error: "bg-red-900 text-white border-red-700",
+          info: "bg-espresso-900 text-white border-stone-700"
+        };
+        const iconMap = {
+          success: "fa-circle-check text-emerald-400",
+          error: "fa-circle-exclamation text-red-400",
+          info: "fa-circle-info text-amber-400"
+        };
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${colorMap[type] || colorMap.info}`;
+        toast.innerHTML = `<i class="fa-solid ${iconMap[type] || iconMap.info}"></i><span class="leading-snug">${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove("translate-y-2", "opacity-0");
+        });
+
+        setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+          setTimeout(() => toast.remove(), 300);
+        }, 3800);
+      }
+
+      // Custom Confirmation Modal
+      function showConfirmDialog(title, message) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById("confirmDialogModal");
+          const titleEl = document.getElementById("confirmDialogTitle");
+          const msgEl = document.getElementById("confirmDialogMessage");
+          const okBtn = document.getElementById("confirmOkBtn");
+          const cancelBtn = document.getElementById("confirmCancelBtn");
+
+          if (!modal || !okBtn || !cancelBtn) {
+            resolve(false);
+            return;
+          }
+
+          if (titleEl) titleEl.textContent = title;
+          if (msgEl) msgEl.textContent = message;
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+
+          const cleanup = (result) => {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            okBtn.removeEventListener("click", onOk);
+            cancelBtn.removeEventListener("click", onCancel);
+            resolve(result);
+          };
+
+          const onOk = () => cleanup(true);
+          const onCancel = () => cleanup(false);
+
+          okBtn.addEventListener("click", onOk);
+          cancelBtn.addEventListener("click", onCancel);
+        });
+      }
+
+      // Header Connection Pill Updater
+      function setConnectionStatus(status, label) {
+        const pill = document.getElementById("connectionStatusPill");
+        const dot = document.getElementById("connectionDot");
+        const text = document.getElementById("connectionText");
+        if (!pill || !dot || !text) return;
+
+        text.textContent = label;
+        if (status === "connected") {
+          pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        } else if (status === "error") {
+          pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-800 border border-red-200";
+          dot.className = "w-2 h-2 rounded-full bg-red-500";
+        } else {
+          pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200";
+          dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
+        }
+      }
+
+      // Parse either JSON or JS firebaseConfig snippet pasted by user
+      function parseFirebaseConfigInput(rawInput) {
+        const trimmed = (rawInput || "").trim();
+        if (!trimmed) return null;
+
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (parsed && parsed.apiKey) return parsed;
+        } catch {
+          // Fallback: extract object literal from JS snippet like `const firebaseConfig = { ... };`
+        }
+
+        const startIdx = trimmed.indexOf("{");
+        const endIdx = trimmed.lastIndexOf("}");
+        if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+          throw new Error("Could not find a valid { ... } configuration object.");
+        }
+
+        const objBody = trimmed.slice(startIdx, endIdx + 1);
+        const jsonified = objBody
+          .replace(/\/\/.*$/gm, "")
+          .replace(/\/\*[\s\S]*?\*\//g, "")
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"')
+          .replace(/,\s*}/g, "}");
+
+        const parsed = JSON.parse(jsonified);
+        if (!parsed || !parsed.apiKey) {
+          throw new Error("Configuration must include apiKey and projectId.");
+        }
+        return parsed;
+      }
+
+      // Resolve Firebase Configuration (Saved Override -> Inline MY_FIREBASE_CONFIG -> Platform __firebase_config)
+      function resolveFirebaseConfig() {
+        const savedOverride = readSavedConfig();
+        if (savedOverride) {
+          try {
+            const parsed = JSON.parse(savedOverride);
+            if (parsed && parsed.apiKey) return { config: parsed, source: "Saved Custom Config" };
+          } catch {
+            // Ignore malformed override
+          }
+        }
+
+        if (MY_FIREBASE_CONFIG && typeof MY_FIREBASE_CONFIG === "object" && MY_FIREBASE_CONFIG.apiKey) {
+          return { config: MY_FIREBASE_CONFIG, source: "index.html (MY_FIREBASE_CONFIG)" };
+        }
+
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          try {
+            const parsed = typeof __firebase_config === "string"
+              ? JSON.parse(__firebase_config)
+              : __firebase_config;
+            if (parsed && parsed.apiKey) return { config: parsed, source: "Environment Config" };
+          } catch {
+            // Ignore invalid global config
+          }
+        }
+
+        return null;
+      }
+
+      // Initialize Firebase App, Auth & Firestore
+      async function bootFirebase() {
+        const resolved = resolveFirebaseConfig();
+        const missingBanner = document.getElementById("missingConfigBanner");
+        const activeBanner = document.getElementById("activeProjectText");
+
+        if (!resolved || !resolved.config) {
+          setConnectionStatus("error", "Config Required");
+          if (missingBanner) missingBanner.classList.remove("hidden");
+          if (activeBanner) activeBanner.textContent = "No Firebase config detected yet. Paste your config below.";
+          showAuthPortalView();
+          return;
+        }
+
+        if (missingBanner) missingBanner.classList.add("hidden");
+
+        try {
+          if (unsubscribeSnapshot) {
+            unsubscribeSnapshot();
+            unsubscribeSnapshot = null;
+          }
+          if (unsubscribeAuth) {
+            unsubscribeAuth();
+            unsubscribeAuth = null;
+          }
+          const existingApps = getApps();
+          for (const appInstance of existingApps) {
+            await deleteApp(appInstance);
+          }
+
           firebaseApp = initializeApp(resolved.config);
           auth = getAuth(firebaseApp);
           try {
@@ -1002,7 +1169,92 @@
           }
 
           if (activeBanner) {
-// ... existing code ... -->
+            activeBanner.textContent = `Connected to project: ${resolved.config.projectId || "Firebase"} (${resolved.source})`;
+          }
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            try {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } catch (tokenErr) {
+              console.warn("Custom token sign-in skipped:", tokenErr);
+            }
+          }
+
+          unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+              onUserAuthenticated(user);
+            } else {
+              onUserSignedOut();
+            }
+          });
+        } catch (err) {
+          console.error("Firebase init failed:", err);
+          setConnectionStatus("error", "Firebase Init Error");
+          showAuthError("Firebase connection error: " + (err?.message || "Invalid configuration."));
+          showAuthPortalView();
+        }
+      }
+
+      function showAuthPortalView() {
+        const authView = document.getElementById("authGateView");
+        const dashView = document.getElementById("dashboardView");
+        const signOutBtn = document.getElementById("signOutHeaderBtn");
+        if (authView) authView.classList.remove("hidden");
+        if (dashView) dashView.classList.add("hidden");
+        if (signOutBtn) {
+          signOutBtn.classList.add("hidden");
+          signOutBtn.classList.remove("inline-flex");
+        }
+      }
+
+      function onUserAuthenticated(user) {
+        clearAuthError();
+        const authView = document.getElementById("authGateView");
+        const dashView = document.getElementById("dashboardView");
+        const signOutBtn = document.getElementById("signOutHeaderBtn");
+
+        if (authView) authView.classList.add("hidden");
+        if (dashView) dashView.classList.remove("hidden");
+        if (signOutBtn) {
+          signOutBtn.classList.remove("hidden");
+          signOutBtn.classList.add("inline-flex");
+        }
+
+        const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "Guest Researcher");
+        const emailLabel = user.email || "Guest Session (Anonymous)";
+
+        const nameEl = document.getElementById("activeUserName");
+        const emailEl = document.getElementById("activeUserEmailBadge");
+        const uidEl = document.getElementById("activeFullUserId");
+
+        if (nameEl) nameEl.textContent = displayName;
+        if (emailEl) emailEl.textContent = emailLabel;
+        if (uidEl) uidEl.textContent = user.uid;
+
+        setConnectionStatus("connected", `Cloud Sync • ${displayName}`);
+        subscribeToFirestoreEntries();
+      }
+
+      function onUserSignedOut() {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        allEntries = [];
+        setConnectionStatus("connecting", "Sign In Required");
+        showAuthPortalView();
+      }
+
+      // Active Firestore Collection Reference
+      function getActiveEntriesCollectionRef() {
+        if (!db || !currentUser) return null;
+        if (syncScope === "private") {
+          return collection(db, "artifacts", APP_ID, "users", currentUser.uid, "research_entries");
+        }
+        return collection(db, "artifacts", APP_ID, "public", "data", "research_entries");
+      }
+
       // Real-Time Firestore Listener with Server-Confirmation Metadata
       function subscribeToFirestoreEntries() {
         if (unsubscribeSnapshot) {
@@ -1035,7 +1287,7 @@
             if (err?.code === "permission-denied") {
               showFirestoreDiagBanner(
                 "Firestore Permission Denied (Rules Blocking Data)",
-                "Firebase blocked reading/writing because your Firestore Security Rules are still locked. Click 'Copy Firestore Security Rules' below and paste them into Firebase Console → Firestore Database → Rules → Publish."
+                "Firebase blocked reading/writing because your Firestore Security Rules are still locked. Click 'Copy Firestore Security Rules' below and paste them into Firebase Console -> Firestore Database -> Rules -> Publish."
               );
             } else {
               showFirestoreDiagBanner(
@@ -1061,39 +1313,537 @@
         if (banner) banner.classList.add("hidden");
       }
 
+      // Auth Portal Tab Switching & Error Helpers
+      function switchAuthTab(mode) {
+        clearAuthError();
+        const signInTab = document.getElementById("tabSignInBtn");
+        const signUpTab = document.getElementById("tabSignUpBtn");
+        const signInForm = document.getElementById("signInForm");
+        const signUpForm = document.getElementById("signUpForm");
+
+        if (mode === "signup") {
+          signUpTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-espresso-900 shadow-2xs transition";
+          signInTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-espresso-900 transition";
+          signInForm.classList.add("hidden");
+          signUpForm.classList.remove("hidden");
+        } else {
+          signInTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-espresso-900 shadow-2xs transition";
+          signUpTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-espresso-900 transition";
+          signUpForm.classList.add("hidden");
+          signInForm.classList.remove("hidden");
+        }
+      }
+
+      function showAuthError(msg) {
+        const banner = document.getElementById("authErrorBanner");
+        const text = document.getElementById("authErrorText");
+        if (text) text.textContent = msg;
+        if (banner) banner.classList.remove("hidden");
+      }
+
+      function clearAuthError() {
+        const banner = document.getElementById("authErrorBanner");
+        if (banner) banner.classList.add("hidden");
+      }
+
+      function formatFirebaseAuthError(err) {
+        const code = err?.code || "";
+        if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+          return "Incorrect email or password. Please check your details or create a new account.";
+        }
+        if (code === "auth/email-already-in-use") {
+          return "An account with this email already exists. Switch to 'Sign In' above.";
+        }
+        if (code === "auth/weak-password") {
+          return "Password must be at least 6 characters long.";
+        }
+        if (code === "auth/operation-not-allowed") {
+          return "Enable Email/Password (or Anonymous) sign-in inside Firebase Console -> Authentication -> Sign-in method.";
+        }
+        if (code === "auth/unauthorized-domain") {
+          return `Add "${window.location.hostname}" to Firebase Console -> Authentication -> Settings -> Authorized domains.`;
+        }
+        return err?.message || "Authentication failed. Please try again.";
+      }
+
+      // Auth Form Event Listeners
+      bindEvent("tabSignInBtn", "click", () => switchAuthTab("signin"));
+      bindEvent("tabSignUpBtn", "click", () => switchAuthTab("signup"));
+
+      document.querySelectorAll("[data-toggle-pwd]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-toggle-pwd");
+          const input = document.getElementById(targetId);
+          if (!input) return;
+          const isHidden = input.type === "password";
+          input.type = isHidden ? "text" : "password";
+          btn.innerHTML = isHidden
+            ? '<i class="fa-regular fa-eye-slash text-sm"></i>'
+            : '<i class="fa-regular fa-eye text-sm"></i>';
+        });
+      });
+
+      bindEvent("signInForm", "submit", async (e) => {
+        e.preventDefault();
+        if (!auth) {
+          showAuthError("Please configure your Firebase project first.");
+          return;
+        }
+        clearAuthError();
+        const email = document.getElementById("signInEmail")?.value.trim();
+        const password = document.getElementById("signInPassword")?.value;
+        const submitBtn = document.getElementById("signInSubmitBtn");
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast("Signed in! Syncing cloud data...", "success");
+        } catch (err) {
+          showAuthError(formatFirebaseAuthError(err));
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      bindEvent("signUpForm", "submit", async (e) => {
+        e.preventDefault();
+        if (!auth) {
+          showAuthError("Please configure your Firebase project first.");
+          return;
+        }
+        clearAuthError();
+        const fullName = document.getElementById("signUpName")?.value.trim();
+        const email = document.getElementById("signUpEmail")?.value.trim();
+        const password = document.getElementById("signUpPassword")?.value;
+        const submitBtn = document.getElementById("signUpSubmitBtn");
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (fullName) {
+            await updateProfile(cred.user, { displayName: fullName });
+            const nameEl = document.getElementById("activeUserName");
+            if (nameEl) nameEl.textContent = fullName;
+            setConnectionStatus("connected", `Cloud Sync • ${fullName}`);
+          }
+          showToast(`Welcome, ${fullName || "Researcher"}! Account created.`, "success");
+        } catch (err) {
+          showAuthError(formatFirebaseAuthError(err));
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      bindEvent("guestAccessBtn", "click", async () => {
+        if (!auth) {
+          showAuthError("Please configure your Firebase project first.");
+          return;
+        }
+        clearAuthError();
+        try {
+          await signInAnonymously(auth);
+          showToast("Entered via Quick Guest Access", "success");
+        } catch (err) {
+          showAuthError(formatFirebaseAuthError(err));
+        }
+      });
+
+      bindEvent("signOutHeaderBtn", "click", async () => {
+        if (!auth) return;
+        try {
+          await signOut(auth);
+          showToast("Signed out safely.", "info");
+        } catch (err) {
+          showToast("Sign out error: " + err.message, "error");
+        }
+      });
+
+      // Copy Full User ID
+      bindEvent("copyUserIdBtn", "click", async () => {
+        const uid = currentUser?.uid || "";
+        if (!uid) return;
+        try {
+          await navigator.clipboard.writeText(uid);
+          showToast("Full User ID copied!", "success");
+        } catch {
+          showToast("User ID: " + uid, "info");
+        }
+      });
+
+      // Switch Sync Scope (Shared Team Feed vs Private Account Log)
+      function setSyncScope(newScope) {
+        syncScope = newScope;
+        const sharedBtn = document.getElementById("scopeSharedBtn");
+        const privateBtn = document.getElementById("scopePrivateBtn");
+        const subtitle = document.getElementById("statScopeSubtitle");
+
+        if (newScope === "shared") {
+          sharedBtn.className = "px-3 py-2 rounded-lg text-xs font-extrabold bg-white text-espresso-900 shadow-2xs transition flex items-center gap-1.5";
+          privateBtn.className = "px-3 py-2 rounded-lg text-xs font-bold text-stone-600 hover:text-espresso-900 transition flex items-center gap-1.5";
+          if (subtitle) subtitle.textContent = "Shared across all team users";
+        } else {
+          privateBtn.className = "px-3 py-2 rounded-lg text-xs font-extrabold bg-white text-espresso-900 shadow-2xs transition flex items-center gap-1.5";
+          sharedBtn.className = "px-3 py-2 rounded-lg text-xs font-bold text-stone-600 hover:text-espresso-900 transition flex items-center gap-1.5";
+          if (subtitle) subtitle.textContent = "Private to your account";
+        }
+        subscribeToFirestoreEntries();
+      }
+
+      bindEvent("scopeSharedBtn", "click", () => setSyncScope("shared"));
+      bindEvent("scopePrivateBtn", "click", () => setSyncScope("private"));
+
       // Live Costing Calculator
-// ... existing code ... -->
-            const loggedBy = escapeHtml(item.createdByName || "Researcher");
-            const dateStr = item.createdAt
-              ? new Date(item.createdAt).toLocaleDateString("en-MY", { day: "2-digit", month: "short", year: "numeric" })
-              : "";
-            const syncBadgeHtml = item._pendingWrite
-              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800" title="Waiting for Firebase server confirmation"><i class="fa-solid fa-rotate fa-spin"></i> Syncing...</span>`
-              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200" title="Confirmed saved on Cloud Firestore"><i class="fa-solid fa-cloud-check"></i> Saved in Cloud</span>`;
+      function updateLiveCosting() {
+        const price = parseFloat(document.getElementById("productPriceInput")?.value);
+        const packAmount = parseFloat(document.getElementById("packageAmountInput")?.value);
+        const servingAmount = parseFloat(document.getElementById("servingAmountInput")?.value);
+        const unitTag = document.getElementById("unitTagSelect")?.value || "pcs";
 
-            const photoHtml = item.photoDataUrl
-// ... existing code ... -->
-                    <div class="flex flex-wrap items-center justify-between gap-1.5">
-                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">
-                        <i class="fa-solid fa-store text-[10px]"></i>
-                        ${escapeHtml(item.supermarket)}
-                      </span>
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        ${syncBadgeHtml}
-                        ${isBest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-trophy"></i> Lowest Serving Cost</span>` : ""}
-                      </div>
-                    </div>
+        const unitLabel1 = document.getElementById("liveUnitLabel1");
+        const unitLabel2 = document.getElementById("liveUnitLabel2");
+        const servingLabel = document.getElementById("liveServingLabel");
 
-                    <h3 class="text-sm sm:text-base font-extrabold text-espresso-900 mt-1.5 truncate">
-// ... existing code ... -->
+        if (unitLabel1) unitLabel1.textContent = unitTag;
+        if (unitLabel2) unitLabel2.textContent = unitTag;
+        if (servingLabel) servingLabel.textContent = servingAmount > 0 ? servingAmount : "0";
+
+        const unitDisplay = document.getElementById("liveUnitCostDisplay");
+        const servingDisplay = document.getElementById("liveServingCostDisplay");
+        const unitFormula = document.getElementById("liveUnitFormula");
+        const servingFormula = document.getElementById("liveServingFormula");
+        const hint = document.getElementById("liveFormulaHint");
+
+        if (price > 0 && packAmount > 0) {
+          const unitCost = price / packAmount;
+          const validServing = servingAmount > 0 ? servingAmount : 0;
+          const servingCost = unitCost * validServing;
+
+          if (unitDisplay) unitDisplay.textContent = `RM ${unitCost.toFixed(4)}`;
+          if (unitFormula) unitFormula.textContent = `RM ${price.toFixed(2)} ÷ ${packAmount} ${unitTag}`;
+          if (servingDisplay) servingDisplay.textContent = `RM ${servingCost.toFixed(2)}`;
+          if (servingFormula) servingFormula.textContent = `RM ${unitCost.toFixed(4)} × ${validServing} ${unitTag}`;
+          if (hint) hint.textContent = "Auto-calculated";
+        } else {
+          if (unitDisplay) unitDisplay.textContent = "RM 0.00";
+          if (unitFormula) unitFormula.textContent = "Price ÷ Pack Qty";
+          if (servingDisplay) servingDisplay.textContent = "RM 0.00";
+          if (servingFormula) servingFormula.textContent = "Unit Cost × Serving";
+          if (hint) hint.textContent = "Enter price & quantity";
+        }
+      }
+
+      ["productPriceInput", "packageAmountInput", "servingAmountInput", "unitTagSelect"].forEach((id) => {
+        bindEvent(id, "input", updateLiveCosting);
+        bindEvent(id, "change", updateLiveCosting);
+      });
+
+      // Supermarket Quick-Select Pills
+      document.querySelectorAll(".market-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const market = pill.getAttribute("data-market");
+          const select = document.getElementById("supermarketSelect");
+          if (select && market) {
+            select.value = market;
+            highlightSelectedMarketPill(market);
+          }
+        });
+      });
+
+      bindEvent("supermarketSelect", "change", (e) => {
+        highlightSelectedMarketPill(e.target.value);
+      });
+
+      function highlightSelectedMarketPill(selectedMarket) {
+        document.querySelectorAll(".market-pill").forEach((pill) => {
+          const isSelected = pill.getAttribute("data-market") === selectedMarket;
+          pill.className = isSelected
+            ? "market-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white border border-amber-700 transition"
+            : "market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition";
+        });
+      }
+
+      // Mantou Demo Helper
+      function fillMantouDemo() {
+        const marketEl = document.getElementById("supermarketSelect");
+        const nameEl = document.getElementById("productNameInput");
+        const priceEl = document.getElementById("productPriceInput");
+        const packEl = document.getElementById("packageAmountInput");
+        const unitEl = document.getElementById("unitTagSelect");
+        const servingEl = document.getElementById("servingAmountInput");
+        const notesEl = document.getElementById("notesInput");
+
+        if (marketEl && !marketEl.value) {
+          marketEl.value = "FARLEY SUPERMARKET";
+          highlightSelectedMarketPill("FARLEY SUPERMARKET");
+        }
+        if (nameEl) nameEl.value = "Frozen Mantou (16 pcs)";
+        if (priceEl) priceEl.value = "5.00";
+        if (packEl) packEl.value = "16";
+        if (unitEl) unitEl.value = "pcs";
+        if (servingEl) servingEl.value = "8";
+        if (notesEl) notesEl.value = "Standard 16-pc pack (8 mantou per serving)";
+
+        updateLiveCosting();
+        showToast("Mantou example filled (RM 5.00 ÷ 16 = RM 0.3125/pc)", "info");
+      }
+
+      bindEvent("fillMantouBtn", "click", fillMantouDemo);
+      bindEvent("emptyMantouCta", "click", fillMantouDemo);
+
+      // Image Resize & Compression (Max 600px width, JPEG 0.70 for Cloud Firestore)
+      function compressImageDataUrl(sourceDataUrl, maxWidth = 600, quality = 0.7) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = sourceDataUrl;
+        });
+      }
+
+      function setCapturedPhoto(dataUrl) {
+        currentPhotoDataUrl = dataUrl;
+        const container = document.getElementById("photoPreviewContainer");
+        const previewImg = document.getElementById("photoPreviewImg");
+        if (previewImg) previewImg.src = dataUrl;
+        if (container) container.classList.remove("hidden");
+      }
+
+      function clearCapturedPhoto() {
+        currentPhotoDataUrl = "";
+        const container = document.getElementById("photoPreviewContainer");
+        const previewImg = document.getElementById("photoPreviewImg");
+        const camInput = document.getElementById("cameraFileInput");
+        const galInput = document.getElementById("galleryFileInput");
+        if (previewImg) previewImg.src = "";
+        if (container) container.classList.add("hidden");
+        if (camInput) camInput.value = "";
+        if (galInput) galInput.value = "";
+      }
+
+      async function handleImageFileSelected(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            const compressed = await compressImageDataUrl(ev.target.result, 600, 0.7);
+            setCapturedPhoto(compressed);
+            showToast("Product photo attached & optimized!", "success");
+          } catch {
+            showToast("Failed to process image.", "error");
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      bindEvent("openPhoneCameraBtn", "click", () => {
+        document.getElementById("cameraFileInput")?.click();
+      });
+
+      bindEvent("chooseGalleryBtn", "click", () => {
+        document.getElementById("galleryFileInput")?.click();
+      });
+
+      bindEvent("retakePhotoBtn", "click", () => {
+        document.getElementById("cameraFileInput")?.click();
+      });
+
+      bindEvent("removePhotoBtn", "click", clearCapturedPhoto);
+
+      bindEvent("cameraFileInput", "change", (e) => {
+        handleImageFileSelected(e.target.files?.[0]);
+      });
+
+      bindEvent("galleryFileInput", "change", (e) => {
+        handleImageFileSelected(e.target.files?.[0]);
+      });
+
+      bindEvent("photoPreviewImg", "click", () => {
+        if (!currentPhotoDataUrl) return;
+        openPhotoLightbox(
+          currentPhotoDataUrl,
+          document.getElementById("productNameInput")?.value || "Captured Product Photo",
+          document.getElementById("supermarketSelect")?.value || ""
+        );
+      });
+
+      // Live Camera Viewfinder Modal
+      function stopCameraStream() {
+        if (activeMediaStream) {
+          activeMediaStream.getTracks().forEach((track) => track.stop());
+          activeMediaStream = null;
+        }
+      }
+
+      bindEvent("liveViewfinderBtn", "click", async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          document.getElementById("cameraFileInput")?.click();
+          return;
+        }
+
+        try {
+          activeMediaStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
+          const video = document.getElementById("cameraVideo");
+          const modal = document.getElementById("cameraModal");
+          if (video) video.srcObject = activeMediaStream;
+          if (modal) {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+          }
+        } catch {
+          showToast("Live viewfinder unavailable; opening native phone camera.", "info");
+          document.getElementById("cameraFileInput")?.click();
+        }
+      });
+
+      bindEvent("closeCameraBtn", "click", () => {
+        stopCameraStream();
+        const modal = document.getElementById("cameraModal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      });
+
+      bindEvent("captureShutterBtn", "click", async () => {
+        const video = document.getElementById("cameraVideo");
+        if (!video || !video.videoWidth) return;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d").drawImage(video, 0, 0);
+
+        const rawDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        const compressed = await compressImageDataUrl(rawDataUrl, 600, 0.7);
+        setCapturedPhoto(compressed);
+
+        stopCameraStream();
+        const modal = document.getElementById("cameraModal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+        showToast("Photo captured from viewfinder!", "success");
+      });
+
+      // Full-Screen Photo Lightbox
+      function openPhotoLightbox(imgSrc, title, subtitle) {
+        const modal = document.getElementById("photoLightboxModal");
+        const img = document.getElementById("lightboxImg");
+        const titleEl = document.getElementById("lightboxTitle");
+        const subEl = document.getElementById("lightboxSubtitle");
+
+        if (img) img.src = imgSrc;
+        if (titleEl) titleEl.textContent = title || "Product Photo";
+        if (subEl) subEl.textContent = subtitle || "";
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+      }
+
+      bindEvent("closeLightboxBtn", "click", () => {
+        const modal = document.getElementById("photoLightboxModal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      });
+
+      // Reset Entry Form
+      function resetEntryForm() {
+        const form = document.getElementById("rdEntryForm");
+        if (form) form.reset();
+        const editIdEl = document.getElementById("editingEntryId");
+        const servingEl = document.getElementById("servingAmountInput");
+        const formTitle = document.getElementById("formTitle");
+        const submitLabel = document.getElementById("submitBtnLabel");
+        const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+        if (editIdEl) editIdEl.value = "";
+        if (servingEl) servingEl.value = "8";
+        if (formTitle) {
+          formTitle.innerHTML = '<i class="fa-solid fa-plus-circle text-amber-600"></i><span>Log Market Research</span>';
+        }
+        if (submitLabel) submitLabel.textContent = "Save to Cloud Firestore";
+        if (cancelEditBtn) cancelEditBtn.classList.add("hidden");
+
+        highlightSelectedMarketPill("");
+        clearCapturedPhoto();
+        updateLiveCosting();
+      }
+
+      bindEvent("cancelEditBtn", "click", resetEntryForm);
+
+      // Save Entry to Cloud Firestore
+      bindEvent("rdEntryForm", "submit", async (e) => {
+        e.preventDefault();
+        const colRef = getActiveEntriesCollectionRef();
+        if (!colRef || !currentUser) {
+          showToast("Please sign in to save entries to Firebase.", "error");
+          return;
+        }
+
+        const supermarket = document.getElementById("supermarketSelect")?.value.trim();
+        const productName = document.getElementById("productNameInput")?.value.trim();
+        const price = parseFloat(document.getElementById("productPriceInput")?.value);
+        const packageAmount = parseFloat(document.getElementById("packageAmountInput")?.value);
+        const unitTag = document.getElementById("unitTagSelect")?.value || "pcs";
+        const servingAmount = parseFloat(document.getElementById("servingAmountInput")?.value);
+        const notes = document.getElementById("notesInput")?.value.trim() || "";
+        const editingId = document.getElementById("editingEntryId")?.value.trim();
+
+        if (!supermarket || !productName || !(price > 0) || !(packageAmount > 0) || !(servingAmount > 0)) {
+          showToast("Please fill in all required fields with valid numbers.", "error");
+          return;
+        }
+
+        const unitCost = price / packageAmount;
+        const servingCost = unitCost * servingAmount;
+        const docId = editingId || `rd_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const existingItem = editingId ? allEntries.find((item) => item.id === editingId) : null;
+        const researcherName = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Guest Researcher");
+
+        const payload = {
+          supermarket,
+          productName,
+          price,
+          packageAmount,
+          unitTag,
+          servingAmount,
+          unitCost,
+          servingCost,
+          notes,
+          photoDataUrl: currentPhotoDataUrl || "",
+          createdByUid: existingItem?.createdByUid || currentUser.uid,
+          createdByName: existingItem?.createdByName || researcherName,
+          createdAt: existingItem?.createdAt || new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+
         const submitBtn = document.getElementById("submitEntryBtn");
         if (submitBtn) submitBtn.disabled = true;
 
-        // Warn if Firestore server takes >5s to acknowledge (usually means DB not created or network blocked)
         const slowWriteTimer = setTimeout(() => {
           showFirestoreDiagBanner(
             "Still Waiting for Firebase Server Confirmation...",
-            "Your entry is cached locally, but Firebase hasn't confirmed it yet. Check that Firestore Database is created in Firebase Console (Build → Firestore Database) and no ad-blocker is blocking firestore.googleapis.com."
+            "Your entry is cached locally, but Firebase hasn't confirmed it yet. Check that Firestore Database is created in Firebase Console (Build -> Firestore Database) and no ad-blocker is blocking firestore.googleapis.com."
           );
         }, 5000);
 
@@ -1109,7 +1859,7 @@
           if (err?.code === "permission-denied") {
             showFirestoreDiagBanner(
               "Save Rejected: Firestore Permission Denied",
-              "Firebase rejected saving this entry because your Firestore Security Rules are blocking writes. Click 'Copy Firestore Security Rules' above and publish them in Firebase Console → Firestore Database → Rules."
+              "Firebase rejected saving this entry because your Firestore Security Rules are blocking writes. Click 'Copy Firestore Security Rules' above and publish them in Firebase Console -> Firestore Database -> Rules."
             );
           } else {
             showFirestoreDiagBanner(
@@ -1146,1628 +1896,111 @@ service cloud.firestore {
       bindEvent("dismissFirestoreDiagBtn", "click", hideFirestoreDiagBanner);
 
       // Filter & Search Listeners
-// ... existing code ... -->
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            sand: {
-              50: '#FAF8F5',
-              100: '#F4EFE8',
-              200: '#E8DFD3',
-              300: '#D6C7B4',
-            },
-            espresso: {
-              700: '#4A3B32',
-              800: '#362A23',
-              900: '#241B16',
-            },
-            terracotta: {
-              500: '#C2591D',
-              600: '#A64712',
-              700: '#87360B',
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #FAF8F5;
-      color: #241B16;
-      -webkit-tap-highlight-color: transparent;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F4EFE8;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D6C7B4;
-      border-radius: 9999px;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col bg-sand-50 text-espresso-900 antialiased selection:bg-amber-200 selection:text-espresso-900">
-
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-sand-200 shadow-2xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-terracotta-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i class="fa-solid fa-calculator text-lg"></i>
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-espresso-900 leading-tight">
-            Market R&amp;D Costing Log
-          </h1>
-          <p class="text-xs text-stone-500 hidden sm:block">
-            Multi-User Firebase Sync &bull; Unit &amp; Serving Capital Calculator
-          </p>
-        </div>
-      </div>
-
-      <!-- Right Cloud Status & User Controls -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <!-- Firebase Connection Pill -->
-        <div id="connectionStatusPill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-          <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          <span id="connectionText">Connecting Firebase...</span>
-        </div>
-
-        <!-- Firebase Project Config Button -->
-        <button
-          id="openConfigHeaderBtn"
-          type="button"
-          title="Configure Firebase Project Settings"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-sand-100 text-stone-700 border border-sand-200 text-xs font-semibold shadow-2xs transition active:scale-95"
-        >
-          <i class="fa-solid fa-gear text-amber-700"></i>
-          <span class="hidden md:inline">Firebase Config</span>
-        </button>
-
-        <!-- Sign Out Button (Visible when authenticated) -->
-        <button
-          id="signOutHeaderBtn"
-          type="button"
-          class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition active:scale-95"
-        >
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Sign Out</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 1: MULTI-USER SIGN IN / SIGN UP PORTAL (Shown when logged out)    -->
-  <!-- ===================================================================== -->
-  <section id="authGateView" class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
-    <div class="w-full max-w-md bg-white rounded-3xl border border-sand-200 shadow-lg overflow-hidden">
-      <!-- Top Decorative Header -->
-      <div class="bg-gradient-to-br from-espresso-900 via-espresso-800 to-terracotta-700 px-6 py-6 text-white">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-amber-200 text-[11px] font-bold mb-3">
-          <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span>Real-Time Cloud Firestore Sync</span>
-        </div>
-        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
-          R&amp;D Team Access Portal
-        </h2>
-        <p class="text-xs sm:text-sm text-stone-200 mt-1 leading-relaxed">
-          Sign in or create an account to log supermarket prices, snap product photos, and sync automatically across all your devices.
-        </p>
-      </div>
-
-      <div class="p-6 space-y-5">
-        <!-- Missing Firebase Config Warning Banner (Shown only if MY_FIREBASE_CONFIG is null & no saved config) -->
-        <div id="missingConfigBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950 space-y-2">
-          <div class="flex items-start gap-2">
-            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
-            <div>
-              <p class="font-extrabold">Firebase Config Not Set Yet</p>
-              <p class="text-amber-900/90 mt-0.5 leading-relaxed">
-                Paste your <code class="font-mono bg-amber-100 px-1 rounded">firebaseConfig</code> inside <code class="font-mono bg-amber-100 px-1 rounded">index.html</code> (line 575) or click below to connect your project right now.
-              </p>
-            </div>
-          </div>
-          <button
-            id="bannerOpenConfigBtn"
-            type="button"
-            class="w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition"
-          >
-            <i class="fa-solid fa-plug mr-1"></i>Paste Firebase Config Now
-          </button>
-        </div>
-
-        <!-- Auth Mode Switcher Tabs (Sign In vs Sign Up) -->
-        <div class="grid grid-cols-2 p-1 rounded-2xl bg-sand-100 border border-sand-200">
-          <button
-            id="tabSignInBtn"
-            type="button"
-            class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-espresso-900 shadow-2xs transition"
-          >
-            Sign In
-          </button>
-          <button
-            id="tabSignUpBtn"
-            type="button"
-            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-espresso-900 transition"
-          >
-            Create Account
-          </button>
-        </div>
-
-        <!-- Inline Auth Alert Banner -->
-        <div id="authErrorBanner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 flex items-start gap-2">
-          <i class="fa-solid fa-circle-exclamation text-red-600 mt-0.5 shrink-0"></i>
-          <span id="authErrorText" class="leading-relaxed"></span>
-        </div>
-
-        <!-- SIGN IN FORM -->
-        <form id="signInForm" class="space-y-4">
-          <div>
-            <label for="signInEmail" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              Email Address
-            </label>
-            <div class="relative">
-              <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-              <input
-                id="signInEmail"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="researcher@business.com"
-                class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="signInPassword" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              Password
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-              <input
-                id="signInPassword"
-                type="password"
-                required
-                minlength="6"
-                autocomplete="current-password"
-                placeholder="Enter your password"
-                class="w-full pl-10 pr-10 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-              />
-              <button
-                type="button"
-                data-toggle-pwd="signInPassword"
-                aria-label="Toggle password visibility"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-espresso-800 p-1"
-              >
-                <i class="fa-regular fa-eye text-sm"></i>
-              </button>
-            </div>
-          </div>
-
-          <button
-            id="signInSubmitBtn"
-            type="submit"
-            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-600 to-terracotta-600 hover:from-amber-700 hover:to-terracotta-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98 flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-right-to-bracket"></i>
-            <span>Sign In to Workspace</span>
-          </button>
-        </form>
-
-        <!-- SIGN UP (CREATE ACCOUNT) FORM -->
-        <form id="signUpForm" class="hidden space-y-4">
-          <div>
-            <label for="signUpName" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              Researcher / Staff Name
-            </label>
-            <div class="relative">
-              <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-              <input
-                id="signUpName"
-                type="text"
-                required
-                autocomplete="name"
-                placeholder="e.g., Sarah Tan"
-                class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="signUpEmail" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              Email Address
-            </label>
-            <div class="relative">
-              <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-              <input
-                id="signUpEmail"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="sarah@business.com"
-                class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="signUpPassword" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              Create Password <span class="text-stone-400 font-normal normal-case">(min. 6 characters)</span>
-            </label>
-            <div class="relative">
-              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-              <input
-                id="signUpPassword"
-                type="password"
-                required
-                minlength="6"
-                autocomplete="new-password"
-                placeholder="Choose a secure password"
-                class="w-full pl-10 pr-10 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-              />
-              <button
-                type="button"
-                data-toggle-pwd="signUpPassword"
-                aria-label="Toggle password visibility"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-espresso-800 p-1"
-              >
-                <i class="fa-regular fa-eye text-sm"></i>
-              </button>
-            </div>
-          </div>
-
-          <button
-            id="signUpSubmitBtn"
-            type="submit"
-            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-600 to-terracotta-600 hover:from-amber-700 hover:to-terracotta-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98 flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-user-plus"></i>
-            <span>Create Account &amp; Enter</span>
-          </button>
-        </form>
-
-        <!-- Divider -->
-        <div class="relative flex items-center py-1">
-          <div class="grow border-t border-sand-200"></div>
-          <span class="shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-stone-400">Or Quick Access</span>
-          <div class="grow border-t border-sand-200"></div>
-        </div>
-
-        <!-- Instant Guest / Team Access Button -->
-        <button
-          id="guestAccessBtn"
-          type="button"
-          class="w-full py-3 px-4 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-900 border border-sand-300 font-bold text-xs sm:text-sm transition active:scale-98 flex items-center justify-center gap-2"
-        >
-          <i class="fa-solid fa-bolt text-amber-600"></i>
-          <span>Continue with Quick Guest Access</span>
-        </button>
-
-        <p class="text-[11px] text-center text-stone-500 leading-relaxed">
-          Tip: Sign in with the same email on your phone and computer—or use separate team accounts—to sync all logged supermarket entries in real time.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 2: AUTHENTICATED MULTI-USER R&D DASHBOARD                        -->
-  <!-- ===================================================================== -->
-  <main id="dashboardView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-    <!-- Authenticated User Identity & Sync Scope Bar -->
-    <section class="bg-white rounded-2xl border border-sand-200 shadow-2xs p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex items-start sm:items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-base shrink-0">
-          <i class="fa-solid fa-user-check"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="activeUserName" class="text-sm sm:text-base font-extrabold text-espresso-900 truncate">
-              Researcher
-            </span>
-            <span id="activeUserEmailBadge" class="px-2 py-0.5 rounded-full bg-sand-100 text-stone-700 text-[11px] font-semibold truncate">
-              email@domain.com
-            </span>
-          </div>
-          <div class="flex items-center gap-1.5 mt-1 text-[11px] text-stone-500">
-            <span class="font-semibold">User ID:</span>
-            <code id="activeFullUserId" class="font-mono text-[11px] bg-sand-50 px-1.5 py-0.5 rounded border border-sand-200 text-espresso-800 break-all">
-              loading...
-            </code>
-            <button
-              id="copyUserIdBtn"
-              type="button"
-              title="Copy full User ID"
-              class="p-1 text-stone-400 hover:text-amber-700 transition shrink-0"
-            >
-              <i class="fa-regular fa-copy"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sync Scope Switcher (Shared Team Feed vs Private Account Log) -->
-      <div class="flex items-center gap-2 bg-sand-100 p-1 rounded-xl border border-sand-200 self-start md:self-auto shrink-0">
-        <button
-          id="scopeSharedBtn"
-          type="button"
-          class="px-3 py-2 rounded-lg text-xs font-extrabold bg-white text-espresso-900 shadow-2xs transition flex items-center gap-1.5"
-        >
-          <i class="fa-solid fa-users text-amber-600"></i>
-          <span>Shared Team Sync</span>
-        </button>
-        <button
-          id="scopePrivateBtn"
-          type="button"
-          class="px-3 py-2 rounded-lg text-xs font-bold text-stone-600 hover:text-espresso-900 transition flex items-center gap-1.5"
-        >
-          <i class="fa-solid fa-user-lock text-stone-500"></i>
-          <span>My Private Log</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Top KPI Summary Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white rounded-2xl border border-sand-200 p-4 shadow-2xs">
-        <div class="flex items-center justify-between text-stone-500 text-xs font-semibold mb-1">
-          <span>Logged Products</span>
-          <i class="fa-solid fa-clipboard-list text-amber-600"></i>
-        </div>
-        <div id="statTotalEntries" class="text-2xl font-extrabold text-espresso-900">0</div>
-        <div id="statScopeSubtitle" class="text-[11px] text-stone-500 mt-0.5">Synced across all devices</div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-2xs">
-        <div class="flex items-center justify-between text-emerald-700 text-xs font-semibold mb-1">
-          <span>Lowest Serving Cost</span>
-          <i class="fa-solid fa-award text-emerald-600"></i>
-        </div>
-        <div id="statLowestServing" class="text-2xl font-extrabold text-emerald-700">RM 0.00</div>
-        <div id="statLowestMarket" class="text-[11px] text-emerald-700/80 font-medium mt-0.5 truncate">No entries yet</div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-sand-200 p-4 shadow-2xs">
-        <div class="flex items-center justify-between text-stone-500 text-xs font-semibold mb-1">
-          <span>Avg. Serving Capital</span>
-          <i class="fa-solid fa-chart-simple text-amber-600"></i>
-        </div>
-        <div id="statAvgServing" class="text-2xl font-extrabold text-espresso-900">RM 0.00</div>
-        <div class="text-[11px] text-stone-500 mt-0.5">Across logged items</div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-sand-200 p-4 shadow-2xs">
-        <div class="flex items-center justify-between text-stone-500 text-xs font-semibold mb-1">
-          <span>Supermarkets Visited</span>
-          <i class="fa-solid fa-store text-amber-600"></i>
-        </div>
-        <div id="statMarketsCount" class="text-2xl font-extrabold text-espresso-900">0 / 6</div>
-        <div class="text-[11px] text-stone-500 mt-0.5">Locations benchmarked</div>
-      </div>
-    </section>
-
-    <!-- Main Two-Column Grid: Entry Form (Left) + Comparison Log (Right) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- LEFT COLUMN: R&D Product & Costing Form -->
-      <section class="lg:col-span-5 bg-white rounded-2xl border border-sand-200 shadow-sm p-5 sm:p-6 space-y-5">
-        <div class="flex items-center justify-between gap-2 border-b border-sand-100 pb-3.5">
-          <div>
-            <h2 id="formTitle" class="text-lg font-extrabold text-espresso-900 flex items-center gap-2">
-              <i class="fa-solid fa-plus-circle text-amber-600"></i>
-              <span>Log Market Research</span>
-            </h2>
-            <p class="text-xs text-stone-500 mt-0.5">Enter supermarket price, pack size &amp; photo</p>
-          </div>
-          <button
-            id="fillMantouBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition active:scale-95 shrink-0"
-          >
-            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Mantou Demo
-          </button>
-        </div>
-
-        <form id="rdEntryForm" class="space-y-4">
-          <input type="hidden" id="editingEntryId" value="" />
-
-          <!-- 1. Supermarket Location -->
-          <div>
-            <label for="supermarketSelect" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              1. Supermarket Location <span class="text-red-500">*</span>
-            </label>
-            <select
-              id="supermarketSelect"
-              required
-              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-            >
-              <option value="">-- Select Supermarket --</option>
-              <option value="FARLEY SUPERMARKET">FARLEY SUPERMARKET</option>
-              <option value="EMART TAMAN BERLIAN">EMART TAMAN BERLIAN</option>
-              <option value="EMART SUMMER MALL">EMART SUMMER MALL</option>
-              <option value="H&L AIMAN MALL">H&amp;L AIMAN MALL</option>
-              <option value="EVERWIN">EVERWIN</option>
-              <option value="EVERRISE">EVERRISE</option>
-            </select>
-
-            <!-- Quick-Tap Supermarket Pills -->
-            <div id="supermarketQuickPills" class="flex flex-wrap gap-1.5 mt-2">
-              <button type="button" data-market="FARLEY SUPERMARKET" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Farley</button>
-              <button type="button" data-market="EMART TAMAN BERLIAN" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Emart Tmn Berlian</button>
-              <button type="button" data-market="EMART SUMMER MALL" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Emart Summer Mall</button>
-              <button type="button" data-market="H&L AIMAN MALL" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">H&amp;L Aiman</button>
-              <button type="button" data-market="EVERWIN" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Everwin</button>
-              <button type="button" data-market="EVERRISE" class="market-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand-100 hover:bg-amber-100 text-espresso-800 border border-sand-200 transition">Everrise</button>
-            </div>
-          </div>
-
-          <!-- 2. Product Name -->
-          <div>
-            <label for="productNameInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              2. Product Name <span class="text-red-500">*</span>
-            </label>
-            <input
-              id="productNameInput"
-              type="text"
-              required
-              placeholder="e.g., Frozen Mantou (16 pcs)"
-              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-            />
-          </div>
-
-          <!-- 3. Product Picture (Phone Camera / Live Viewfinder / Gallery) -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              3. Product Picture (Phone Camera)
-            </label>
-
-            <input id="cameraFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
-            <input id="galleryFileInput" type="file" accept="image/*" class="hidden" />
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <button
-                id="openPhoneCameraBtn"
-                type="button"
-                class="sm:col-span-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-espresso-800 hover:bg-espresso-900 text-white text-xs font-bold shadow-2xs transition active:scale-95"
-              >
-                <i class="fa-solid fa-camera text-amber-400 text-sm"></i>
-                <span>Open Phone Camera</span>
-              </button>
-
-              <button
-                id="chooseGalleryBtn"
-                type="button"
-                class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-800 border border-sand-300 text-xs font-bold transition active:scale-95"
-              >
-                <i class="fa-regular fa-image"></i>
-                <span>Gallery</span>
-              </button>
-            </div>
-
-            <div class="mt-1.5 flex justify-end">
-              <button
-                id="liveViewfinderBtn"
-                type="button"
-                class="text-[11px] font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-2"
-              >
-                <i class="fa-solid fa-video mr-1"></i>Use Live Camera Viewfinder
-              </button>
-            </div>
-
-            <!-- Captured Image Preview Card -->
-            <div id="photoPreviewContainer" class="hidden mt-3 relative rounded-xl overflow-hidden border border-sand-300 bg-sand-100">
-              <img
-                id="photoPreviewImg"
-                src=""
-                alt="Captured product preview"
-                class="w-full h-44 object-cover cursor-zoom-in"
-              />
-              <div class="absolute bottom-2 right-2 flex items-center gap-1.5">
-                <button
-                  id="retakePhotoBtn"
-                  type="button"
-                  class="px-2.5 py-1.5 rounded-lg bg-black/75 hover:bg-black text-white text-xs font-semibold transition"
-                >
-                  <i class="fa-solid fa-camera-rotate mr-1"></i>Retake
-                </button>
-                <button
-                  id="removePhotoBtn"
-                  type="button"
-                  class="px-2.5 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white text-xs font-semibold transition"
-                >
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 & 5. Price & Amount per Package -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div>
-              <label for="productPriceInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-                4. Package Price (RM) <span class="text-red-500">*</span>
-              </label>
-              <div class="relative">
-                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-stone-500">RM</span>
-                <input
-                  id="productPriceInput"
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  placeholder="5.00"
-                  class="w-full pl-10 pr-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-bold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="packageAmountInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-                5. Amount / Pack <span class="text-red-500">*</span>
-              </label>
-              <div class="flex rounded-xl border border-sand-300 bg-sand-50 overflow-hidden focus-within:ring-2 focus-within:ring-amber-500 focus-within:bg-white">
-                <input
-                  id="packageAmountInput"
-                  type="number"
-                  step="any"
-                  min="0.01"
-                  required
-                  placeholder="16"
-                  class="w-full px-3.5 py-3 bg-transparent text-sm font-bold text-espresso-900 focus:outline-none"
-                />
-                <select
-                  id="unitTagSelect"
-                  aria-label="Measurement unit"
-                  class="px-2.5 py-3 bg-sand-100 border-l border-sand-300 text-xs font-bold text-espresso-800 focus:outline-none"
-                >
-                  <option value="pcs">pcs</option>
-                  <option value="g">g</option>
-                  <option value="ml">ml</option>
-                  <option value="packs">packs</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- 6. Serving Size -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="servingAmountInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800">
-                6. Amount per Serving <span class="text-red-500">*</span>
-              </label>
-              <span class="text-[11px] text-stone-500">Default: 8 mantou / serving</span>
-            </div>
-            <input
-              id="servingAmountInput"
-              type="number"
-              step="any"
-              min="0.01"
-              value="8"
-              required
-              placeholder="8"
-              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-bold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-            />
-          </div>
-
-          <!-- Optional Research Notes -->
-          <div>
-            <label for="notesInput" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-1.5">
-              R&amp;D Notes (Optional)
-            </label>
-            <input
-              id="notesInput"
-              type="text"
-              placeholder="e.g., Brand name, promo tag, size comparison..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
-            />
-          </div>
-
-          <!-- Live Automated Calculation Box -->
-          <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-sand-100 border border-amber-200/90 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
-                <i class="fa-solid fa-bolt text-amber-600"></i>
-                Live Cost Breakdown
-              </span>
-              <span id="liveFormulaHint" class="text-[11px] font-medium text-stone-600">
-                Enter price &amp; quantity
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div class="bg-white rounded-xl p-3 border border-amber-200/60 shadow-2xs">
-                <div class="text-[11px] font-semibold text-stone-500">Price per 1 <span id="liveUnitLabel1">pcs</span></div>
-                <div id="liveUnitCostDisplay" class="text-lg sm:text-xl font-extrabold text-espresso-900 mt-0.5">
-                  RM 0.00
-                </div>
-                <div id="liveUnitFormula" class="text-[10px] text-stone-400 mt-0.5 truncate">Price &divide; Pack Qty</div>
-              </div>
-
-              <div class="bg-emerald-50/90 rounded-xl p-3 border border-emerald-200 shadow-2xs">
-                <div class="text-[11px] font-bold text-emerald-800">
-                  Capital / Serving (<span id="liveServingLabel">8</span> <span id="liveUnitLabel2">pcs</span>)
-                </div>
-                <div id="liveServingCostDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">
-                  RM 0.00
-                </div>
-                <div id="liveServingFormula" class="text-[10px] text-emerald-700/80 mt-0.5 truncate">Unit Cost &times; Serving</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Form Submit & Cancel Buttons -->
-          <div class="flex items-center gap-2 pt-1">
-            <button
-              id="submitEntryBtn"
-              type="submit"
-              class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-600 to-terracotta-600 hover:from-amber-700 hover:to-terracotta-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98 flex items-center justify-center gap-2"
-            >
-              <i class="fa-solid fa-cloud-arrow-up"></i>
-              <span id="submitBtnLabel">Save to Cloud Firestore</span>
-            </button>
-
-            <button
-              id="cancelEditBtn"
-              type="button"
-              class="hidden py-3.5 px-4 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm transition"
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- RIGHT COLUMN: Logged Research & Supermarket Comparison -->
-      <section class="lg:col-span-7 space-y-4">
-        <div class="bg-white rounded-2xl border border-sand-200 shadow-2xs p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base sm:text-lg font-extrabold text-espresso-900 flex items-center gap-2">
-              <i class="fa-solid fa-layer-group text-amber-600"></i>
-              <span>Supermarket Price Comparison</span>
-            </h2>
-
-            <button
-              id="exportCsvBtn"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-espresso-800 border border-sand-300 text-xs font-bold transition active:scale-95"
-            >
-              <i class="fa-solid fa-file-csv text-emerald-700"></i>
-              <span>Export CSV</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div class="relative">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-              <input
-                id="searchInput"
-                type="text"
-                placeholder="Search product or researcher..."
-                class="w-full pl-8 pr-3 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-medium text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-              />
-            </div>
-
-            <select
-              id="filterSupermarketSelect"
-              aria-label="Filter by supermarket"
-              class="w-full px-3 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-            >
-              <option value="ALL">All Supermarkets</option>
-              <option value="FARLEY SUPERMARKET">FARLEY SUPERMARKET</option>
-              <option value="EMART TAMAN BERLIAN">EMART TAMAN BERLIAN</option>
-              <option value="EMART SUMMER MALL">EMART SUMMER MALL</option>
-              <option value="H&L AIMAN MALL">H&amp;L AIMAN MALL</option>
-              <option value="EVERWIN">EVERWIN</option>
-              <option value="EVERRISE">EVERRISE</option>
-            </select>
-
-            <select
-              id="sortSelect"
-              aria-label="Sort entries"
-              class="w-full px-3 py-2.5 rounded-xl border border-sand-300 bg-sand-50 text-xs font-semibold text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-            >
-              <option value="newest">Sort: Newest First</option>
-              <option value="servingAsc">Sort: Lowest Serving Capital</option>
-              <option value="unitAsc">Sort: Lowest Unit Price</option>
-              <option value="priceAsc">Sort: Lowest Pack Price</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Entries List Container -->
-        <div id="entriesList" class="space-y-3"></div>
-
-        <!-- Empty State Card -->
-        <div id="emptyStateCard" class="hidden bg-white rounded-2xl border border-dashed border-sand-300 p-8 text-center space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl">
-            <i class="fa-solid fa-basket-shopping"></i>
-          </div>
-          <h3 class="text-base font-extrabold text-espresso-900">No Cloud Entries Yet</h3>
-          <p class="text-xs text-stone-500 max-w-sm mx-auto leading-relaxed">
-            Log your first product price and photo from Farley, Emart, H&amp;L, Everwin, or Everrise—it will sync immediately across all signed-in devices.
-          </p>
-          <button
-            id="emptyMantouCta"
-            type="button"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-2xs transition"
-          >
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>Try Mantou Example (RM 5.00 / 16 pcs)</span>
-          </button>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- Live Camera Viewfinder Modal -->
-  <div id="cameraModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
-    <div class="bg-espresso-900 rounded-2xl border border-stone-700 max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="px-4 py-3 flex items-center justify-between border-b border-stone-800 text-white">
-        <span class="text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-camera text-amber-400"></i>
-          <span>Live Product Camera</span>
-        </span>
-        <button id="closeCameraBtn" type="button" class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="relative bg-black aspect-[4/3] flex items-center justify-center">
-        <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
-      </div>
-
-      <div class="p-4 flex items-center justify-center bg-espresso-900">
-        <button
-          id="captureShutterBtn"
-          type="button"
-          class="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-espresso-900 font-extrabold text-sm shadow-lg flex items-center gap-2 transition active:scale-95"
-        >
-          <i class="fa-solid fa-circle-dot"></i>
-          <span>Snap Product Photo</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase Project Configuration Modal -->
-  <div id="firebaseConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-sand-200 max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-espresso-900 flex items-center gap-2">
-          <i class="fa-solid fa-database text-amber-600"></i>
-          <span>Cloud Firestore Connection Settings</span>
-        </h3>
-        <button id="closeConfigModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-sand-100 text-stone-500 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div id="activeProjectBanner" class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-center gap-2">
-        <i class="fa-solid fa-circle-info text-amber-600"></i>
-        <span id="activeProjectText">No Firebase project configured yet</span>
-      </div>
-
-      <p class="text-xs text-stone-600 leading-relaxed">
-        Paste your Firebase Web App <code class="px-1.5 py-0.5 rounded bg-sand-100 font-mono text-[11px]">firebaseConfig</code> (JSON or JavaScript snippet) below to connect directly to your Firebase project:
-      </p>
-
-      <textarea
-        id="customConfigTextarea"
-        rows="6"
-        placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
-        class="w-full p-3 rounded-xl border border-sand-300 bg-sand-50 font-mono text-xs text-espresso-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-      ></textarea>
-
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <button
-          id="resetDefaultConfigBtn"
-          type="button"
-          class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold"
-        >
-          Reset Default
-        </button>
-
-        <div class="flex items-center gap-2">
-          <button
-            id="cancelConfigBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold"
-          >
-            Close
-          </button>
-          <button
-            id="saveCustomConfigBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold"
-          >
-            Save &amp; Connect
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Full-Screen Photo Lightbox Modal -->
-  <div id="photoLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4">
-    <div class="relative max-w-2xl w-full bg-espresso-900 rounded-2xl overflow-hidden border border-stone-700 shadow-2xl">
-      <div class="px-4 py-3 flex items-center justify-between bg-espresso-900 text-white border-b border-stone-800">
-        <div class="truncate pr-4">
-          <h4 id="lightboxTitle" class="text-sm font-bold truncate">Product Photo</h4>
-          <p id="lightboxSubtitle" class="text-xs text-stone-400 truncate"></p>
-        </div>
-        <button id="closeLightboxBtn" type="button" class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-white flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
-        <img id="lightboxImg" src="" alt="Full size product photo" class="max-h-[75vh] w-auto object-contain" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom Confirmation Dialog -->
-  <div id="confirmDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-sand-200 max-w-sm w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-        </div>
-        <div>
-          <h3 id="confirmDialogTitle" class="text-base font-extrabold text-espresso-900">Delete Entry?</h3>
-          <p id="confirmDialogMessage" class="text-xs text-stone-600 mt-1 leading-relaxed">
-            This research item will be permanently deleted from Cloud Firestore.
-          </p>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2">
-        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">
-          Cancel
-        </button>
-        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
-          Delete
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
-
-  <!-- Firebase Authentication & Cloud Firestore Module Script -->
-  <script type="module">
-    // ===================================================================
-    // PASTE YOUR FIREBASE CONFIG HERE (Replace `null` with { apiKey: ... }):
-    // ===================================================================
-   const MY_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBOA2OtE4YfLOm5vLkY77y1w9Qj-QtWPCQ",
-  authDomain: "your-project-id.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project-id.firebasestorage.app",
-  messagingSenderId: "123456789012",
-  appId: "1:123456789012:web:abcdef123456",
-  measurementId: "G-T55F7D4LFS"
-};
-
-    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      updateProfile,
-      signInAnonymously,
-      signInWithCustomToken,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      deleteDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    function initializeAppModule() {
-      const STORAGE_CONFIG_KEY = "rd_custom_firebase_config_v1";
-      const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "market-rd-costing-app";
-
-      // Application State
-      let firebaseApp = null;
-      let auth = null;
-      let db = null;
-      let currentUser = null;
-      let syncScope = "shared"; // "shared" | "private"
-      let unsubscribeSnapshot = null;
-      let unsubscribeAuth = null;
-      let allEntries = [];
-      let currentPhotoDataUrl = "";
-      let activeCameraStream = null;
-      let pendingConfirmCallback = null;
-
-      // Safe localStorage helpers
-      function getSavedCustomConfigRaw() {
-        try {
-          return window.localStorage.getItem(STORAGE_CONFIG_KEY) || "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveCustomConfigRaw(val) {
-        try {
-          if (val) {
-            window.localStorage.setItem(STORAGE_CONFIG_KEY, val);
-          } else {
-            window.localStorage.removeItem(STORAGE_CONFIG_KEY);
-          }
-        } catch {
-          // Ignore storage quota / sandbox issues
-        }
-      }
-
-      // Parse either strict JSON or raw JS `const firebaseConfig = { ... }` snippet
-      function parseFlexibleFirebaseConfig(rawInput) {
-        if (!rawInput) return null;
-        if (typeof rawInput === "object" && rawInput.apiKey && rawInput.projectId) {
-          return rawInput;
-        }
-        const text = String(rawInput).trim();
-        if (!text) return null;
-
-        try {
-          const parsed = JSON.parse(text);
-          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-        } catch {
-          // Fall through to JS object extraction
-        }
-
-        const startIdx = text.indexOf("{");
-        const endIdx = text.lastIndexOf("}");
-        if (startIdx !== -1 && endIdx > startIdx) {
-          const objSlice = text.slice(startIdx, endIdx + 1);
-          try {
-            const parsedSlice = JSON.parse(objSlice);
-            if (parsedSlice && parsedSlice.apiKey && parsedSlice.projectId) return parsedSlice;
-          } catch {
-            // Quote unquoted keys and normalize single quotes
-            const normalized = objSlice
-              .replace(/\/\/.*$/gm, "")
-              .replace(/,\s*}/g, "}")
-              .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
-              .replace(/'([^']*)'/g, '"$1"');
-            const parsedNormalized = JSON.parse(normalized);
-            if (parsedNormalized && parsedNormalized.apiKey && parsedNormalized.projectId) {
-              return parsedNormalized;
-            }
-          }
-        }
-        throw new Error("Could not find valid apiKey and projectId in the Firebase config.");
-      }
-
-      function resolveActiveFirebaseConfig() {
-        // 1. User-pasted custom config from modal (highest priority for testing)
-        const savedCustom = getSavedCustomConfigRaw();
-        if (savedCustom) {
-          try {
-            const parsed = parseFlexibleFirebaseConfig(savedCustom);
-            if (parsed) return { config: parsed, source: "Custom Saved Config" };
-          } catch {
-            // Ignore malformed saved config
-          }
-        }
-
-        // 2. Hardcoded MY_FIREBASE_CONFIG in index.html
-        if (MY_FIREBASE_CONFIG && typeof MY_FIREBASE_CONFIG === "object" && MY_FIREBASE_CONFIG.apiKey) {
-          return { config: MY_FIREBASE_CONFIG, source: "index.html Config" };
-        }
-
-        // 3. Injected platform __firebase_config
-        if (typeof __firebase_config !== "undefined" && __firebase_config) {
-          try {
-            const parsed = parseFlexibleFirebaseConfig(__firebase_config);
-            if (parsed) return { config: parsed, source: "Platform Cloud Project" };
-          } catch {
-            // Ignore
-          }
-        }
-
-        return null;
-      }
-
-      // Guarded event binder
-      function bindEvent(id, eventName, handler) {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener(eventName, handler);
-      }
-
-      // Toast helper
-      function showToast(message, type = "info") {
-        const container = document.getElementById("toastContainer");
-        if (!container) return;
-
-        const styles = {
-          success: "bg-emerald-900 text-white border-emerald-700",
-          error: "bg-red-900 text-white border-red-700",
-          info: "bg-espresso-900 text-white border-stone-700"
-        };
-        const icons = {
-          success: "fa-circle-check text-emerald-400",
-          error: "fa-circle-exclamation text-red-400",
-          info: "fa-circle-info text-amber-400"
-        };
-
-        const toast = document.createElement("div");
-        toast.className = `pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
-        toast.innerHTML = `
-          <i class="fa-solid ${icons[type] || icons.info} mt-0.5 shrink-0"></i>
-          <span class="leading-relaxed">${escapeHtml(message)}</span>
-        `;
-        container.appendChild(toast);
-
-        setTimeout(() => {
-          toast.style.opacity = "0";
-          toast.style.transform = "translateY(8px)";
-          setTimeout(() => toast.remove(), 300);
-        }, 3800);
-      }
-
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
-      }
-
-      // Update top connection pill
-      function setConnectionStatus(state, label) {
-        const pill = document.getElementById("connectionStatusPill");
-        const dot = document.getElementById("connectionDot");
-        const text = document.getElementById("connectionText");
-        if (!pill || !dot || !text) return;
-
-        text.textContent = label;
-        if (state === "connected") {
-          pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
-          dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        } else if (state === "error") {
-          pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-800 border border-red-200";
-          dot.className = "w-2 h-2 rounded-full bg-red-500";
-        } else {
-          pill.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200";
-          dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
-        }
-      }
-
-      // Friendly Firebase Auth Error Translator
-      function formatFirebaseAuthError(err) {
-        const code = err?.code || "";
-        if (code === "auth/unauthorized-domain") {
-          return `Domain "${window.location.hostname}" is not authorized yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.`;
-        }
-        if (code === "auth/operation-not-allowed") {
-          return "Sign-in method is disabled. Enable Email/Password (and Anonymous for Guest Access) in Firebase Console → Authentication → Sign-in method.";
-        }
-        if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-          return "Incorrect email or password. Please try again or switch to Create Account.";
-        }
-        if (code === "auth/email-already-in-use") {
-          return "An account with this email already exists. Switch to Sign In instead.";
-        }
-        if (code === "auth/weak-password") {
-          return "Password must be at least 6 characters long.";
-        }
-        if (code === "auth/invalid-email") {
-          return "Please enter a valid email address.";
-        }
-        if (code === "auth/network-request-failed") {
-          return "Network error while contacting Firebase. Check your internet connection.";
-        }
-        return err?.message || "Authentication failed. Please check your Firebase configuration.";
-      }
-
-      function showAuthError(msg) {
-        const banner = document.getElementById("authErrorBanner");
-        const text = document.getElementById("authErrorText");
-        if (!banner || !text) return;
-        if (!msg) {
-          banner.classList.add("hidden");
-          text.textContent = "";
-        } else {
-          text.textContent = msg;
-          banner.classList.remove("hidden");
-        }
-      }
-
-      // Connect / Reconnect Firebase
-      async function bootFirebaseConnection() {
-        if (unsubscribeSnapshot) {
-          unsubscribeSnapshot();
-          unsubscribeSnapshot = null;
-        }
-        if (unsubscribeAuth) {
-          unsubscribeAuth();
-          unsubscribeAuth = null;
-        }
-
-        const resolved = resolveActiveFirebaseConfig();
-        const missingBanner = document.getElementById("missingConfigBanner");
-        const activeBanner = document.getElementById("activeProjectBanner");
-        const activeProjectText = document.getElementById("activeProjectText");
-
-        if (!resolved) {
-          setConnectionStatus("error", "Firebase Config Needed");
-          if (missingBanner) missingBanner.classList.remove("hidden");
-          if (activeBanner) {
-            activeBanner.className = "rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-center gap-2";
-          }
-          if (activeProjectText) {
-            activeProjectText.textContent = "No Firebase project configured yet. Paste your firebaseConfig below.";
-          }
-          renderAuthState(null);
-          return;
-        }
-
-        if (missingBanner) missingBanner.classList.add("hidden");
-        setConnectionStatus("connecting", `Connecting (${resolved.config.projectId})...`);
-
-        try {
-          const existingApps = getApps();
-          for (const existing of existingApps) {
-            await deleteApp(existing);
-          }
-
-          firebaseApp = initializeApp(resolved.config);
-          auth = getAuth(firebaseApp);
-          db = getFirestore(firebaseApp);
-
-          if (activeBanner) {
-            activeBanner.className = "rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 flex items-center gap-2";
-          }
-          if (activeProjectText) {
-            activeProjectText.textContent = `Connected to Firebase Project: ${resolved.config.projectId} (${resolved.source})`;
-          }
-
-          // If platform custom token is provided, sign in silently
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            try {
-              await signInWithCustomToken(auth, __initial_auth_token);
-            } catch {
-              // Ignore if not applicable
-            }
-          }
-
-          unsubscribeAuth = onAuthStateChanged(auth, (user) => {
-            currentUser = user;
-            if (user) {
-              setConnectionStatus("connected", `Cloud Sync • ${resolved.config.projectId}`);
-            } else {
-              setConnectionStatus("connected", `Ready • ${resolved.config.projectId}`);
-            }
-            renderAuthState(user);
-          });
-        } catch (err) {
-          console.error("Firebase init error:", err);
-          setConnectionStatus("error", "Firebase Config Error");
-          showAuthError("Invalid Firebase configuration: " + (err?.message || "Please verify your keys."));
-          renderAuthState(null);
-        }
-      }
-
-      // Switch between Sign In Portal and Authenticated Dashboard
-      function renderAuthState(user) {
-        const authGate = document.getElementById("authGateView");
-        const dashboard = document.getElementById("dashboardView");
-        const signOutBtn = document.getElementById("signOutHeaderBtn");
-
-        if (!user) {
-          if (unsubscribeSnapshot) {
-            unsubscribeSnapshot();
-            unsubscribeSnapshot = null;
-          }
-          allEntries = [];
-          if (authGate) authGate.classList.remove("hidden");
-          if (dashboard) dashboard.classList.add("hidden");
-          if (signOutBtn) {
-            signOutBtn.classList.add("hidden");
-            signOutBtn.classList.remove("inline-flex");
-          }
-          return;
-        }
-
-        if (authGate) authGate.classList.add("hidden");
-        if (dashboard) dashboard.classList.remove("hidden");
-        if (signOutBtn) {
-          signOutBtn.classList.remove("hidden");
-          signOutBtn.classList.add("inline-flex");
-        }
-
-        // Populate User Identity Header
-        const displayName = user.isAnonymous
-          ? "Guest Researcher"
-          : (user.displayName || (user.email ? user.email.split("@")[0] : "Team Researcher"));
-        const emailLabel = user.isAnonymous ? "Guest Session" : (user.email || "Authenticated User");
-
-        const nameEl = document.getElementById("activeUserName");
-        const emailEl = document.getElementById("activeUserEmailBadge");
-        const uidEl = document.getElementById("activeFullUserId");
-        if (nameEl) nameEl.textContent = displayName;
-        if (emailEl) emailEl.textContent = emailLabel;
-        if (uidEl) uidEl.textContent = user.uid;
-
-        subscribeToFirestoreEntries();
-      }
-
-      // Determine Firestore collection reference based on syncScope
-      function getActiveEntriesCollectionRef() {
-        if (!db || !currentUser) return null;
-        if (syncScope === "private") {
-          return collection(db, "artifacts", appId, "users", currentUser.uid, "research_entries");
-        }
-        return collection(db, "artifacts", appId, "public", "data", "team_research_entries");
-      }
-
-      // Real-Time Firestore Listener
-      function subscribeToFirestoreEntries() {
-        if (unsubscribeSnapshot) {
-          unsubscribeSnapshot();
-          unsubscribeSnapshot = null;
-        }
-
-        const colRef = getActiveEntriesCollectionRef();
-        if (!colRef) return;
-
-        unsubscribeSnapshot = onSnapshot(
-          colRef,
-          (snapshot) => {
-            const loaded = [];
-            snapshot.forEach((docSnap) => {
-              loaded.push({ id: docSnap.id, ...docSnap.data() });
-            });
-            allEntries = loaded;
-            renderEntriesAndStats();
-          },
-          (err) => {
-            console.error("Firestore snapshot error:", err);
-            if (err?.code === "permission-denied") {
-              showToast("Firestore permission denied. Publish the Security Rules in Firebase Console → Firestore → Rules.", "error");
-            } else {
-              showToast("Cloud sync error: " + (err?.message || "Unable to read Firestore"), "error");
-            }
-          }
-        );
-      }
-
-      // Live Costing Calculator
-      function updateLiveCostBreakdown() {
-        const price = parseFloat(document.getElementById("productPriceInput")?.value || "0");
-        const packAmt = parseFloat(document.getElementById("packageAmountInput")?.value || "0");
-        const servingAmt = parseFloat(document.getElementById("servingAmountInput")?.value || "0");
-        const unitTag = document.getElementById("unitTagSelect")?.value || "pcs";
-
-        const unitLabel1 = document.getElementById("liveUnitLabel1");
-        const unitLabel2 = document.getElementById("liveUnitLabel2");
-        const servingLabel = document.getElementById("liveServingLabel");
-        const unitCostEl = document.getElementById("liveUnitCostDisplay");
-        const servingCostEl = document.getElementById("liveServingCostDisplay");
-        const unitFormulaEl = document.getElementById("liveUnitFormula");
-        const servingFormulaEl = document.getElementById("liveServingFormula");
-        const hintEl = document.getElementById("liveFormulaHint");
-
-        if (unitLabel1) unitLabel1.textContent = unitTag;
-        if (unitLabel2) unitLabel2.textContent = unitTag;
-        if (servingLabel) servingLabel.textContent = servingAmt > 0 ? servingAmt : "0";
-
-        if (price > 0 && packAmt > 0) {
-          const unitCost = price / packAmt;
-          const servingCost = servingAmt > 0 ? unitCost * servingAmt : 0;
-
-          if (unitCostEl) unitCostEl.textContent = `RM ${unitCost.toFixed(4)}`;
-          if (servingCostEl) servingCostEl.textContent = `RM ${servingCost.toFixed(2)}`;
-          if (unitFormulaEl) unitFormulaEl.textContent = `RM ${price.toFixed(2)} ÷ ${packAmt} ${unitTag}`;
-          if (servingFormulaEl) servingFormulaEl.textContent = `RM ${unitCost.toFixed(4)} × ${servingAmt} ${unitTag}`;
-          if (hintEl) hintEl.textContent = "Calculated automatically";
-        } else {
-          if (unitCostEl) unitCostEl.textContent = "RM 0.00";
-          if (servingCostEl) servingCostEl.textContent = "RM 0.00";
-          if (unitFormulaEl) unitFormulaEl.textContent = "Price ÷ Pack Qty";
-          if (servingFormulaEl) servingFormulaEl.textContent = "Unit Cost × Serving";
-          if (hintEl) hintEl.textContent = "Enter price & quantity";
-        }
-      }
-
-      // Compress image file via Canvas so it fits cleanly inside Firestore documents (< 1 MB limit)
-      function compressImageFile(file, maxWidth = 600, quality = 0.7) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const img = new Image();
-            img.onload = () => {
-              let width = img.width;
-              let height = img.height;
-              if (width > maxWidth) {
-                height = Math.round((height * maxWidth) / width);
-                width = maxWidth;
-              }
-              const canvas = document.createElement("canvas");
-              canvas.width = width;
-              canvas.height = height;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, width, height);
-              resolve(canvas.toDataURL("image/jpeg", quality));
-            };
-            img.onerror = () => reject(new Error("Invalid image file"));
-            img.src = e.target.result;
-          };
-          reader.onerror = () => reject(new Error("Failed to read image"));
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function setCapturedPhoto(dataUrl) {
-        currentPhotoDataUrl = dataUrl || "";
-        const container = document.getElementById("photoPreviewContainer");
-        const img = document.getElementById("photoPreviewImg");
-        if (!container || !img) return;
-
-        if (currentPhotoDataUrl) {
-          img.src = currentPhotoDataUrl;
-          container.classList.remove("hidden");
-        } else {
-          img.src = "";
-          container.classList.add("hidden");
-        }
-      }
-
-      async function handleImageInputFile(file) {
-        if (!file) return;
-        try {
-          const compressed = await compressImageFile(file, 600, 0.7);
-          setCapturedPhoto(compressed);
-          showToast("Product photo attached & optimized for cloud sync.", "success");
-        } catch (err) {
-          showToast("Could not process image: " + err.message, "error");
-        }
-      }
-
-      // Live Camera Viewfinder Modal
-      async function openLiveCameraModal() {
-        const modal = document.getElementById("cameraModal");
-        const video = document.getElementById("cameraVideo");
-        if (!modal || !video) return;
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          document.getElementById("cameraFileInput")?.click();
-          return;
-        }
-
-        try {
-          activeCameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: "environment" } },
-            audio: false
-          });
-          video.srcObject = activeCameraStream;
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-        } catch {
-          showToast("Live viewfinder unavailable — opening native phone camera.", "info");
-          document.getElementById("cameraFileInput")?.click();
-        }
-      }
-
-      function closeLiveCameraModal() {
-        const modal = document.getElementById("cameraModal");
-        const video = document.getElementById("cameraVideo");
-        if (activeCameraStream) {
-          activeCameraStream.getTracks().forEach((t) => t.stop());
-          activeCameraStream = null;
-        }
-        if (video) video.srcObject = null;
-        if (modal) {
-          modal.classList.add("hidden");
-          modal.classList.remove("flex");
-        }
-      }
-
-      function captureFromLiveVideo() {
-        const video = document.getElementById("cameraVideo");
-        if (!video || !video.videoWidth) return;
-
-        const maxWidth = 600;
-        let width = video.videoWidth;
-        let height = video.videoHeight;
-        if (width > maxWidth) {
-          height = Math.round((height * maxWidth) / width);
-          width = maxWidth;
-        }
-
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(video, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
-
-        setCapturedPhoto(dataUrl);
-        closeLiveCameraModal();
-        showToast("Product photo snapped!", "success");
-      }
-
-      // Reset form to Create mode
-      function resetEntryForm() {
-        const form = document.getElementById("rdEntryForm");
-        if (form) form.reset();
-        const editIdInput = document.getElementById("editingEntryId");
-        if (editIdInput) editIdInput.value = "";
-        const servingInput = document.getElementById("servingAmountInput");
-        if (servingInput) servingInput.value = "8";
-
-        setCapturedPhoto("");
-
-        const formTitle = document.getElementById("formTitle");
-        const submitLabel = document.getElementById("submitBtnLabel");
-        const cancelBtn = document.getElementById("cancelEditBtn");
-        if (formTitle) {
-          formTitle.innerHTML = `<i class="fa-solid fa-plus-circle text-amber-600"></i><span>Log Market Research</span>`;
-        }
-        if (submitLabel) submitLabel.textContent = "Save to Cloud Firestore";
-        if (cancelBtn) cancelBtn.classList.add("hidden");
-
-        document.querySelectorAll(".market-pill").forEach((btn) => {
-          btn.classList.remove("bg-amber-600", "text-white", "border-amber-600");
-          btn.classList.add("bg-sand-100", "text-espresso-800", "border-sand-200");
-        });
-
-        updateLiveCostBreakdown();
-      }
-
-      function fillMantouDemo() {
-        const marketSel = document.getElementById("supermarketSelect");
-        const nameInp = document.getElementById("productNameInput");
-        const priceInp = document.getElementById("productPriceInput");
-        const amtInp = document.getElementById("packageAmountInput");
-        const unitSel = document.getElementById("unitTagSelect");
-        const srvInp = document.getElementById("servingAmountInput");
-        const notesInp = document.getElementById("notesInput");
-
-        if (marketSel && !marketSel.value) marketSel.value = "FARLEY SUPERMARKET";
-        if (nameInp) nameInp.value = "Frozen White Mantou (16 pcs)";
-        if (priceInp) priceInp.value = "5.00";
-        if (amtInp) amtInp.value = "16";
-        if (unitSel) unitSel.value = "pcs";
-        if (srvInp) srvInp.value = "8";
-        if (notesInp) notesInp.value = "Standard R&D benchmark (8 mantou = 1 serving)";
-
-        highlightSelectedMarketPill(marketSel?.value || "");
-        updateLiveCostBreakdown();
-        showToast("Filled Mantou example (RM 5.00 ÷ 16 = RM 0.3125/pc; 8 pcs = RM 2.50).", "info");
-      }
-
-      function highlightSelectedMarketPill(marketName) {
-        document.querySelectorAll(".market-pill").forEach((btn) => {
-          if (btn.dataset.market === marketName) {
-            btn.classList.remove("bg-sand-100", "text-espresso-800", "border-sand-200");
-            btn.classList.add("bg-amber-600", "text-white", "border-amber-600");
-          } else {
-            btn.classList.remove("bg-amber-600", "text-white", "border-amber-600");
-            btn.classList.add("bg-sand-100", "text-espresso-800", "border-sand-200");
-          }
-        });
-      }
-
-      // Render KPIs and Entry Cards
+      bindEvent("searchInput", "input", renderEntriesAndStats);
+      bindEvent("filterSupermarketSelect", "change", renderEntriesAndStats);
+      bindEvent("sortSelect", "change", renderEntriesAndStats);
+
+      // Render KPI Cards & Comparison List
       function renderEntriesAndStats() {
-        const searchTerm = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        const totalEl = document.getElementById("statTotalEntries");
+        const lowestServingEl = document.getElementById("statLowestServing");
+        const lowestMarketEl = document.getElementById("statLowestMarket");
+        const avgServingEl = document.getElementById("statAvgServing");
+        const marketsCountEl = document.getElementById("statMarketsCount");
+
+        if (totalEl) totalEl.textContent = String(allEntries.length);
+
+        let lowestServingVal = Infinity;
+        let lowestItem = null;
+        let sumServing = 0;
+        const uniqueMarkets = new Set();
+
+        allEntries.forEach((item) => {
+          const sCost = Number(item.servingCost) || 0;
+          sumServing += sCost;
+          if (item.supermarket) uniqueMarkets.add(item.supermarket);
+          if (sCost < lowestServingVal) {
+            lowestServingVal = sCost;
+            lowestItem = item;
+          }
+        });
+
+        if (lowestItem && lowestServingVal < Infinity) {
+          if (lowestServingEl) lowestServingEl.textContent = `RM ${lowestServingVal.toFixed(2)}`;
+          if (lowestMarketEl) lowestMarketEl.textContent = `${lowestItem.supermarket} (${lowestItem.productName})`;
+        } else {
+          if (lowestServingEl) lowestServingEl.textContent = "RM 0.00";
+          if (lowestMarketEl) lowestMarketEl.textContent = "No entries yet";
+        }
+
+        if (avgServingEl) {
+          const avg = allEntries.length > 0 ? sumServing / allEntries.length : 0;
+          avgServingEl.textContent = `RM ${avg.toFixed(2)}`;
+        }
+
+        if (marketsCountEl) {
+          marketsCountEl.textContent = `${uniqueMarkets.size} / ${TOTAL_SUPERMARKETS}`;
+        }
+
+        const searchQuery = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
         const filterMarket = document.getElementById("filterSupermarketSelect")?.value || "ALL";
         const sortMode = document.getElementById("sortSelect")?.value || "newest";
 
-        // Compute KPIs across allEntries in active scope
-        const totalCount = allEntries.length;
-        const statTotal = document.getElementById("statTotalEntries");
-        const statLowestSrv = document.getElementById("statLowestServing");
-        const statLowestMkt = document.getElementById("statLowestMarket");
-        const statAvgSrv = document.getElementById("statAvgServing");
-        const statMarkets = document.getElementById("statMarketsCount");
-
-        if (statTotal) statTotal.textContent = String(totalCount);
-
-        let lowestEntry = null;
-        let servingSum = 0;
-        const uniqueMarkets = new Set();
-
-        for (const item of allEntries) {
-          const srv = Number(item.servingCost) || 0;
-          servingSum += srv;
-          if (item.supermarket) uniqueMarkets.add(item.supermarket);
-          if (!lowestEntry || srv < Number(lowestEntry.servingCost)) {
-            lowestEntry = item;
-          }
-        }
-
-        if (statLowestSrv) {
-          statLowestSrv.textContent = lowestEntry ? `RM ${Number(lowestEntry.servingCost).toFixed(2)}` : "RM 0.00";
-        }
-        if (statLowestMkt) {
-          statLowestMkt.textContent = lowestEntry
-            ? `${lowestEntry.productName} @ ${lowestEntry.supermarket}`
-            : "No entries yet";
-        }
-        if (statAvgSrv) {
-          const avg = totalCount > 0 ? servingSum / totalCount : 0;
-          statAvgSrv.textContent = `RM ${avg.toFixed(2)}`;
-        }
-        if (statMarkets) {
-          statMarkets.textContent = `${uniqueMarkets.size} / 6`;
-        }
-
-        // Filter & Sort for Display List
-        const filtered = allEntries.filter((item) => {
-          if (filterMarket !== "ALL" && item.supermarket !== filterMarket) return false;
-          if (searchTerm) {
-            const hay = `${item.productName || ""} ${item.supermarket || ""} ${item.notes || ""} ${item.createdByName || ""}`.toLowerCase();
-            if (!hay.includes(searchTerm)) return false;
-          }
-          return true;
+        let filtered = allEntries.filter((item) => {
+          const matchesMarket = filterMarket === "ALL" || item.supermarket === filterMarket;
+          const matchesQuery =
+            !searchQuery ||
+            (item.productName || "").toLowerCase().includes(searchQuery) ||
+            (item.supermarket || "").toLowerCase().includes(searchQuery) ||
+            (item.createdByName || "").toLowerCase().includes(searchQuery) ||
+            (item.notes || "").toLowerCase().includes(searchQuery);
+          return matchesMarket && matchesQuery;
         });
 
         filtered.sort((a, b) => {
-          if (sortMode === "servingAsc") return (Number(a.servingCost) || 0) - (Number(b.servingCost) || 0);
-          if (sortMode === "unitAsc") return (Number(a.unitCost) || 0) - (Number(b.unitCost) || 0);
-          if (sortMode === "priceAsc") return (Number(a.price) || 0) - (Number(b.price) || 0);
-          return (Number(b.updatedAt) || Number(b.createdAt) || 0) - (Number(a.updatedAt) || Number(a.createdAt) || 0);
+          if (sortMode === "servingAsc") return (a.servingCost || 0) - (b.servingCost || 0);
+          if (sortMode === "unitAsc") return (a.unitCost || 0) - (b.unitCost || 0);
+          if (sortMode === "priceAsc") return (a.price || 0) - (b.price || 0);
+          return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
         });
 
         const listEl = document.getElementById("entriesList");
-        const emptyCard = document.getElementById("emptyStateCard");
-        if (!listEl || !emptyCard) return;
+        const emptyEl = document.getElementById("emptyStateCard");
+        if (!listEl || !emptyEl) return;
 
         if (filtered.length === 0) {
           listEl.innerHTML = "";
-          emptyCard.classList.remove("hidden");
+          emptyEl.classList.remove("hidden");
           return;
         }
 
-        emptyCard.classList.add("hidden");
-        const lowestId = lowestEntry?.id;
+        emptyEl.classList.add("hidden");
 
         listEl.innerHTML = filtered
           .map((item) => {
-            const isBest = item.id === lowestId && allEntries.length > 1;
+            const isBest = lowestItem && item.id === lowestItem.id && allEntries.length > 1;
             const unitTag = escapeHtml(item.unitTag || "pcs");
-            const price = Number(item.price || 0);
-            const packAmt = Number(item.packageAmount || 0);
-            const srvAmt = Number(item.servingAmount || 0);
-            const unitCost = Number(item.unitCost || 0);
-            const servingCost = Number(item.servingCost || 0);
             const loggedBy = escapeHtml(item.createdByName || "Researcher");
             const dateStr = item.createdAt
               ? new Date(item.createdAt).toLocaleDateString("en-MY", { day: "2-digit", month: "short", year: "numeric" })
               : "";
+            const syncBadgeHtml = item._pendingWrite
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800" title="Waiting for Firebase server confirmation"><i class="fa-solid fa-rotate fa-spin"></i> Syncing...</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200" title="Confirmed saved on Cloud Firestore"><i class="fa-solid fa-cloud-check"></i> Saved in Cloud</span>`;
 
             const photoHtml = item.photoDataUrl
-              ? `<img src="${item.photoDataUrl}" alt="${escapeHtml(item.productName)}" data-lightbox-id="${escapeHtml(item.id)}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-sand-200 cursor-zoom-in shrink-0 bg-sand-100" />`
-              : `<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-sand-100 border border-sand-200 flex flex-col items-center justify-center text-stone-400 shrink-0">
-                  <i class="fa-solid fa-box-open text-lg mb-1"></i>
-                  <span class="text-[10px] font-medium">No Photo</span>
-                </div>`;
+              ? `<button type="button" data-action="lightbox" data-id="${escapeHtml(item.id)}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border border-sand-300 shrink-0 bg-sand-100 group relative cursor-zoom-in">
+                   <img src="${item.photoDataUrl}" alt="${escapeHtml(item.productName)}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                   <span class="absolute bottom-1 right-1 bg-black/65 text-white text-[9px] px-1.5 py-0.5 rounded"><i class="fa-solid fa-expand"></i></span>
+                 </button>`
+              : `<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-sand-200 bg-sand-100 text-stone-400 flex flex-col items-center justify-center shrink-0 text-xs">
+                   <i class="fa-regular fa-image text-lg mb-1"></i>
+                   <span class="text-[10px]">No Photo</span>
+                 </div>`;
 
             return `
-              <article class="bg-white rounded-2xl border ${isBest ? "border-emerald-300 ring-1 ring-emerald-200" : "border-sand-200"} shadow-2xs p-4 transition hover:shadow-sm">
-                <div class="flex gap-3.5">
+              <article class="bg-white rounded-2xl border ${isBest ? "border-emerald-300 ring-1 ring-emerald-200" : "border-sand-200"} p-4 shadow-2xs transition hover:shadow-sm">
+                <div class="flex items-start gap-3.5">
                   ${photoHtml}
                   <div class="flex-1 min-w-0">
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -2775,43 +2008,60 @@ service cloud.firestore {
                         <i class="fa-solid fa-store text-[10px]"></i>
                         ${escapeHtml(item.supermarket)}
                       </span>
-                      ${isBest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-trophy"></i> Lowest Serving Cost</span>` : ""}
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        ${syncBadgeHtml}
+                        ${isBest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-trophy"></i> Lowest Serving Cost</span>` : ""}
+                      </div>
                     </div>
 
                     <h3 class="text-sm sm:text-base font-extrabold text-espresso-900 mt-1.5 truncate">
                       ${escapeHtml(item.productName)}
                     </h3>
 
-                    <div class="text-xs text-stone-600 mt-0.5">
-                      Pack Price: <strong class="text-espresso-900">RM ${price.toFixed(2)}</strong> for <strong>${packAmt} ${unitTag}</strong>
+                    <p class="text-xs text-stone-600 mt-0.5">
+                      Pack Price: <strong class="text-espresso-900">RM ${Number(item.price).toFixed(2)}</strong>
+                      &bull; Qty: <strong class="text-espresso-900">${item.packageAmount} ${unitTag}</strong>
+                    </p>
+
+                    <p class="text-[11px] text-stone-500 mt-0.5">
+                      <i class="fa-regular fa-user mr-1 text-amber-700"></i>Logged by <strong class="text-espresso-800">${loggedBy}</strong>
+                      ${dateStr ? `&bull; ${dateStr}` : ""}
+                    </p>
+
+                    ${item.notes ? `<p class="text-[11px] text-stone-500 italic mt-1 truncate"><i class="fa-regular fa-note-sticky mr-1"></i>${escapeHtml(item.notes)}</p>` : ""}
+                  </div>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-sand-100 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <div class="px-3 py-1.5 rounded-xl bg-sand-100 border border-sand-200">
+                      <span class="text-[10px] font-semibold text-stone-500 block">Price / 1 ${unitTag}</span>
+                      <span class="text-xs sm:text-sm font-extrabold text-espresso-900">RM ${Number(item.unitCost).toFixed(4)}</span>
                     </div>
 
-                    ${item.notes ? `<p class="text-[11px] text-stone-500 mt-1 line-clamp-1"><i class="fa-regular fa-note-sticky mr-1"></i>${escapeHtml(item.notes)}</p>` : ""}
-
-                    <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-sand-100">
-                      <div class="bg-sand-50 rounded-xl px-2.5 py-1.5 border border-sand-200/70">
-                        <div class="text-[10px] font-semibold text-stone-500">Price / 1 ${unitTag}</div>
-                        <div class="text-xs sm:text-sm font-extrabold text-espresso-900">RM ${unitCost.toFixed(4)}</div>
-                      </div>
-                      <div class="bg-emerald-50/80 rounded-xl px-2.5 py-1.5 border border-emerald-200/80">
-                        <div class="text-[10px] font-bold text-emerald-800">Serving (${srvAmt} ${unitTag})</div>
-                        <div class="text-xs sm:text-sm font-extrabold text-emerald-700">RM ${servingCost.toFixed(2)}</div>
-                      </div>
+                    <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <span class="text-[10px] font-bold text-emerald-800 block">Capital / Serving (${item.servingAmount} ${unitTag})</span>
+                      <span class="text-xs sm:text-sm font-extrabold text-emerald-700">RM ${Number(item.servingCost).toFixed(2)}</span>
                     </div>
+                  </div>
 
-                    <div class="flex items-center justify-between gap-2 mt-3 text-[11px] text-stone-400">
-                      <span class="truncate">
-                        <i class="fa-regular fa-user mr-1"></i>${loggedBy}${dateStr ? ` &bull; ${dateStr}` : ""}
-                      </span>
-                      <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" data-edit-id="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-amber-100 text-espresso-800 font-bold transition">
-                          <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
-                        </button>
-                        <button type="button" data-delete-id="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold transition">
-                          <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                      </div>
-                    </div>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-action="edit"
+                      data-id="${escapeHtml(item.id)}"
+                      class="px-3 py-2 rounded-xl bg-sand-100 hover:bg-amber-100 text-espresso-800 text-xs font-bold transition"
+                    >
+                      <i class="fa-solid fa-pen mr-1"></i>Edit
+                    </button>
+                    <button
+                      type="button"
+                      data-action="delete"
+                      data-id="${escapeHtml(item.id)}"
+                      class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition"
+                    >
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
                   </div>
                 </div>
               </article>
@@ -2820,106 +2070,68 @@ service cloud.firestore {
           .join("");
       }
 
-      // Edit & Delete handlers via event delegation on entriesList
-      bindEvent("entriesList", "click", (e) => {
-        const lightboxBtn = e.target.closest("[data-lightbox-id]");
-        if (lightboxBtn) {
-          const id = lightboxBtn.getAttribute("data-lightbox-id");
-          const item = allEntries.find((x) => x.id === id);
-          if (item && item.photoDataUrl) {
-            const modal = document.getElementById("photoLightboxModal");
-            const img = document.getElementById("lightboxImg");
-            const title = document.getElementById("lightboxTitle");
-            const sub = document.getElementById("lightboxSubtitle");
-            if (img) img.src = item.photoDataUrl;
-            if (title) title.textContent = item.productName || "Product Photo";
-            if (sub) sub.textContent = `${item.supermarket} • RM ${Number(item.price || 0).toFixed(2)} (${item.packageAmount} ${item.unitTag || "pcs"})`;
-            if (modal) {
-              modal.classList.remove("hidden");
-              modal.classList.add("flex");
-            }
-          }
+      // Card Action Delegation (Edit, Delete, Photo Lightbox)
+      bindEvent("entriesList", "click", async (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+
+        const action = btn.getAttribute("data-action");
+        const id = btn.getAttribute("data-id");
+        const item = allEntries.find((entry) => entry.id === id);
+        if (!item) return;
+
+        if (action === "lightbox" && item.photoDataUrl) {
+          openPhotoLightbox(
+            item.photoDataUrl,
+            item.productName,
+            `${item.supermarket} • RM ${Number(item.price).toFixed(2)} (${item.packageAmount} ${item.unitTag || "pcs"})`
+          );
           return;
         }
 
-        const editBtn = e.target.closest("[data-edit-id]");
-        if (editBtn) {
-          const id = editBtn.getAttribute("data-edit-id");
-          const item = allEntries.find((x) => x.id === id);
-          if (!item) return;
-
+        if (action === "edit") {
           document.getElementById("editingEntryId").value = item.id;
-          document.getElementById("supermarketSelect").value = item.supermarket || "";
-          document.getElementById("productNameInput").value = item.productName || "";
-          document.getElementById("productPriceInput").value = item.price ?? "";
-          document.getElementById("packageAmountInput").value = item.packageAmount ?? "";
+          document.getElementById("supermarketSelect").value = item.supermarket;
+          document.getElementById("productNameInput").value = item.productName;
+          document.getElementById("productPriceInput").value = item.price;
+          document.getElementById("packageAmountInput").value = item.packageAmount;
           document.getElementById("unitTagSelect").value = item.unitTag || "pcs";
-          document.getElementById("servingAmountInput").value = item.servingAmount ?? 8;
+          document.getElementById("servingAmountInput").value = item.servingAmount;
           document.getElementById("notesInput").value = item.notes || "";
-          setCapturedPhoto(item.photoDataUrl || "");
 
-          highlightSelectedMarketPill(item.supermarket || "");
-          updateLiveCostBreakdown();
+          highlightSelectedMarketPill(item.supermarket);
+          if (item.photoDataUrl) {
+            setCapturedPhoto(item.photoDataUrl);
+          } else {
+            clearCapturedPhoto();
+          }
+          updateLiveCosting();
 
-          document.getElementById("formTitle").innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-600"></i><span>Edit Research Entry</span>`;
+          document.getElementById("formTitle").innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-600"></i><span>Edit Cloud Entry</span>';
           document.getElementById("submitBtnLabel").textContent = "Update Cloud Entry";
           document.getElementById("cancelEditBtn").classList.remove("hidden");
-
-          document.getElementById("rdEntryForm")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
 
-        const deleteBtn = e.target.closest("[data-delete-id]");
-        if (deleteBtn) {
-          const id = deleteBtn.getAttribute("data-delete-id");
-          const item = allEntries.find((x) => x.id === id);
-          if (!item) return;
-
-          openConfirmDialog(
-            "Delete Research Entry?",
-            `Remove "${item.productName}" (${item.supermarket}) from Cloud Firestore?`,
-            async () => {
-              const colRef = getActiveEntriesCollectionRef();
-              if (!colRef) return;
-              try {
-                await deleteDoc(doc(colRef, id));
-                showToast("Entry deleted from Cloud Firestore.", "success");
-              } catch (err) {
-                showToast("Delete failed: " + (err?.message || "Permission error"), "error");
-              }
-            }
+        if (action === "delete") {
+          const confirmed = await showConfirmDialog(
+            `Delete "${item.productName}"?`,
+            `This will permanently remove the ${item.supermarket} record from Cloud Firestore.`
           );
-        }
-      });
+          if (!confirmed) return;
 
-      // Custom Confirmation Dialog Helpers
-      function openConfirmDialog(title, message, onConfirm) {
-        const modal = document.getElementById("confirmDialogModal");
-        const titleEl = document.getElementById("confirmDialogTitle");
-        const msgEl = document.getElementById("confirmDialogMessage");
-        if (titleEl) titleEl.textContent = title;
-        if (msgEl) msgEl.textContent = message;
-        pendingConfirmCallback = onConfirm;
-        if (modal) {
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-        }
-      }
+          const colRef = getActiveEntriesCollectionRef();
+          if (!colRef) return;
 
-      function closeConfirmDialog() {
-        const modal = document.getElementById("confirmDialogModal");
-        pendingConfirmCallback = null;
-        if (modal) {
-          modal.classList.add("hidden");
-          modal.classList.remove("flex");
+          try {
+            await deleteDoc(doc(colRef, item.id));
+            showToast("Deleted from Cloud Firestore.", "info");
+          } catch (err) {
+            console.error("Delete error:", err);
+            showToast("Could not delete entry: " + (err?.message || "Permission error"), "error");
+          }
         }
-      }
-
-      bindEvent("confirmCancelBtn", "click", closeConfirmDialog);
-      bindEvent("confirmOkBtn", "click", async () => {
-        const cb = pendingConfirmCallback;
-        closeConfirmDialog();
-        if (cb) await cb();
       });
 
       // Export CSV
@@ -2928,342 +2140,56 @@ service cloud.firestore {
           showToast("No entries available to export.", "info");
           return;
         }
+
         const headers = [
           "Supermarket",
           "Product Name",
           "Package Price (RM)",
-          "Amount Per Pack",
+          "Package Amount",
           "Unit",
           "Price Per Unit (RM)",
-          "Serving Size",
-          "Capital Price Per Serving (RM)",
+          "Serving Amount",
+          "Capital Per Serving (RM)",
           "Logged By",
-          "Notes"
+          "Notes",
+          "Logged At"
         ];
-        const rows = allEntries.map((e) => [
-          e.supermarket,
-          e.productName,
-          Number(e.price || 0).toFixed(2),
-          e.packageAmount,
-          e.unitTag || "pcs",
-          Number(e.unitCost || 0).toFixed(4),
-          e.servingAmount,
-          Number(e.servingCost || 0).toFixed(2),
-          e.createdByName || "",
-          e.notes || ""
-        ]);
-        const csvContent =
-          "data:text/csv;charset=utf-8," +
-          [headers, ...rows]
-            .map((r) => r.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-            .join("\n");
 
+        const rows = allEntries.map((item) => [
+          `"${(item.supermarket || "").replace(/"/g, '""')}"`,
+          `"${(item.productName || "").replace(/"/g, '""')}"`,
+          Number(item.price || 0).toFixed(2),
+          item.packageAmount || 0,
+          item.unitTag || "pcs",
+          Number(item.unitCost || 0).toFixed(4),
+          item.servingAmount || 0,
+          Number(item.servingCost || 0).toFixed(2),
+          `"${(item.createdByName || "Researcher").replace(/"/g, '""')}"`,
+          `"${(item.notes || "").replace(/"/g, '""')}"`,
+          `"${item.createdAt || ""}"`
+        ]);
+
+        const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.setAttribute("href", encodeURI(csvContent));
-        link.setAttribute("download", `market_rd_costing_${new Date().toISOString().slice(0, 10)}.csv`);
+        link.href = url;
+        link.download = `RD_Supermarket_Costing_${new Date().toISOString().slice(0, 10)}.csv`;
         document.body.appendChild(link);
         link.click();
         link.remove();
-        showToast("CSV report downloaded!", "success");
-      });
+        URL.revokeObjectURL(url);
 
-      // Auth Tab Switching (Sign In vs Create Account)
-      bindEvent("tabSignInBtn", "click", () => {
-        showAuthError("");
-        document.getElementById("signInForm")?.classList.remove("hidden");
-        document.getElementById("signUpForm")?.classList.add("hidden");
-        const inBtn = document.getElementById("tabSignInBtn");
-        const upBtn = document.getElementById("tabSignUpBtn");
-        if (inBtn) inBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-espresso-900 shadow-2xs transition";
-        if (upBtn) upBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-espresso-900 transition";
-      });
-
-      bindEvent("tabSignUpBtn", "click", () => {
-        showAuthError("");
-        document.getElementById("signUpForm")?.classList.remove("hidden");
-        document.getElementById("signInForm")?.classList.add("hidden");
-        const inBtn = document.getElementById("tabSignInBtn");
-        const upBtn = document.getElementById("tabSignUpBtn");
-        if (upBtn) upBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-espresso-900 shadow-2xs transition";
-        if (inBtn) inBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-espresso-900 transition";
-      });
-
-      // Password Visibility Toggle
-      document.querySelectorAll("[data-toggle-pwd]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetId = btn.getAttribute("data-toggle-pwd");
-          const input = document.getElementById(targetId);
-          if (!input) return;
-          const isPwd = input.type === "password";
-          input.type = isPwd ? "text" : "password";
-          btn.innerHTML = isPwd ? `<i class="fa-regular fa-eye-slash text-sm"></i>` : `<i class="fa-regular fa-eye text-sm"></i>`;
-        });
-      });
-
-      // Sign In Form Submit
-      bindEvent("signInForm", "submit", async (e) => {
-        e.preventDefault();
-        showAuthError("");
-        if (!auth) {
-          showAuthError("Please configure your Firebase project first using the Firebase Config button.");
-          return;
-        }
-        const email = document.getElementById("signInEmail")?.value.trim();
-        const password = document.getElementById("signInPassword")?.value;
-        const btn = document.getElementById("signInSubmitBtn");
-        if (btn) btn.disabled = true;
-
-        try {
-          await signInWithEmailAndPassword(auth, email, password);
-          showToast("Signed in successfully!", "success");
-        } catch (err) {
-          showAuthError(formatFirebaseAuthError(err));
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      });
-
-      // Create Account (Sign Up) Form Submit
-      bindEvent("signUpForm", "submit", async (e) => {
-        e.preventDefault();
-        showAuthError("");
-        if (!auth) {
-          showAuthError("Please configure your Firebase project first using the Firebase Config button.");
-          return;
-        }
-        const name = document.getElementById("signUpName")?.value.trim();
-        const email = document.getElementById("signUpEmail")?.value.trim();
-        const password = document.getElementById("signUpPassword")?.value;
-        const btn = document.getElementById("signUpSubmitBtn");
-        if (btn) btn.disabled = true;
-
-        try {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          if (name && cred.user) {
-            await updateProfile(cred.user, { displayName: name });
-            renderAuthState(cred.user);
-          }
-          showToast(`Welcome, ${name || "Researcher"}! Account created.`, "success");
-        } catch (err) {
-          showAuthError(formatFirebaseAuthError(err));
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      });
-
-      // Quick Guest Access
-      bindEvent("guestAccessBtn", "click", async () => {
-        showAuthError("");
-        if (!auth) {
-          showAuthError("Please configure your Firebase project first using the Firebase Config button.");
-          return;
-        }
-        const btn = document.getElementById("guestAccessBtn");
-        if (btn) btn.disabled = true;
-        try {
-          await signInAnonymously(auth);
-          showToast("Entered with Guest Access.", "success");
-        } catch (err) {
-          showAuthError(formatFirebaseAuthError(err));
-        } finally {
-          if (btn) btn.disabled = false;
-        }
-      });
-
-      // Sign Out
-      bindEvent("signOutHeaderBtn", "click", async () => {
-        if (!auth) return;
-        try {
-          await signOut(auth);
-          resetEntryForm();
-          showToast("Signed out.", "info");
-        } catch (err) {
-          showToast("Error signing out: " + err.message, "error");
-        }
-      });
-
-      // Copy User ID
-      bindEvent("copyUserIdBtn", "click", async () => {
-        const uid = currentUser?.uid;
-        if (!uid) return;
-        try {
-          await navigator.clipboard.writeText(uid);
-          showToast("Full User ID copied to clipboard.", "success");
-        } catch {
-          showToast("User ID: " + uid, "info");
-        }
-      });
-
-      // Sync Scope Toggle (Shared Team Sync vs My Private Log)
-      bindEvent("scopeSharedBtn", "click", () => {
-        if (syncScope === "shared") return;
-        syncScope = "shared";
-        document.getElementById("scopeSharedBtn").className = "px-3 py-2 rounded-lg text-xs font-extrabold bg-white text-espresso-900 shadow-2xs transition flex items-center gap-1.5";
-        document.getElementById("scopePrivateBtn").className = "px-3 py-2 rounded-lg text-xs font-bold text-stone-600 hover:text-espresso-900 transition flex items-center gap-1.5";
-        document.getElementById("statScopeSubtitle").textContent = "Synced across all team devices";
-        subscribeToFirestoreEntries();
-      });
-
-      bindEvent("scopePrivateBtn", "click", () => {
-        if (syncScope === "private") return;
-        syncScope = "private";
-        document.getElementById("scopePrivateBtn").className = "px-3 py-2 rounded-lg text-xs font-extrabold bg-white text-espresso-900 shadow-2xs transition flex items-center gap-1.5";
-        document.getElementById("scopeSharedBtn").className = "px-3 py-2 rounded-lg text-xs font-bold text-stone-600 hover:text-espresso-900 transition flex items-center gap-1.5";
-        document.getElementById("statScopeSubtitle").textContent = "Private to your user account";
-        subscribeToFirestoreEntries();
-      });
-
-      // Supermarket Quick-Select Pills & Select Sync
-      document.querySelectorAll(".market-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const val = btn.dataset.market || "";
-          const select = document.getElementById("supermarketSelect");
-          if (select) select.value = val;
-          highlightSelectedMarketPill(val);
-        });
-      });
-
-      bindEvent("supermarketSelect", "change", (e) => {
-        highlightSelectedMarketPill(e.target.value);
-      });
-
-      // Camera & Gallery Triggers
-      bindEvent("openPhoneCameraBtn", "click", () => document.getElementById("cameraFileInput")?.click());
-      bindEvent("retakePhotoBtn", "click", () => document.getElementById("cameraFileInput")?.click());
-      bindEvent("chooseGalleryBtn", "click", () => document.getElementById("galleryFileInput")?.click());
-      bindEvent("removePhotoBtn", "click", () => setCapturedPhoto(""));
-      bindEvent("liveViewfinderBtn", "click", openLiveCameraModal);
-      bindEvent("closeCameraBtn", "click", closeLiveCameraModal);
-      bindEvent("captureShutterBtn", "click", captureFromLiveVideo);
-
-      bindEvent("cameraFileInput", "change", (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleImageInputFile(e.target.files[0]);
-          e.target.value = "";
-        }
-      });
-
-      bindEvent("galleryFileInput", "change", (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleImageInputFile(e.target.files[0]);
-          e.target.value = "";
-        }
-      });
-
-      bindEvent("photoPreviewImg", "click", () => {
-        if (!currentPhotoDataUrl) return;
-        const modal = document.getElementById("photoLightboxModal");
-        const img = document.getElementById("lightboxImg");
-        const title = document.getElementById("lightboxTitle");
-        const sub = document.getElementById("lightboxSubtitle");
-        if (img) img.src = currentPhotoDataUrl;
-        if (title) title.textContent = document.getElementById("productNameInput")?.value || "Captured Photo Preview";
-        if (sub) sub.textContent = document.getElementById("supermarketSelect")?.value || "";
-        if (modal) {
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-        }
-      });
-
-      bindEvent("closeLightboxBtn", "click", () => {
-        const modal = document.getElementById("photoLightboxModal");
-        if (modal) {
-          modal.classList.add("hidden");
-          modal.classList.remove("flex");
-        }
-      });
-
-      // Live Costing Input Listeners
-      ["productPriceInput", "packageAmountInput", "servingAmountInput", "unitTagSelect"].forEach((id) => {
-        bindEvent(id, "input", updateLiveCostBreakdown);
-        bindEvent(id, "change", updateLiveCostBreakdown);
-      });
-
-      // Demo & Cancel Form Buttons
-      bindEvent("fillMantouBtn", "click", fillMantouDemo);
-      bindEvent("emptyMantouCta", "click", fillMantouDemo);
-      bindEvent("cancelEditBtn", "click", resetEntryForm);
-
-      // Save / Update R&D Entry to Cloud Firestore
-      bindEvent("rdEntryForm", "submit", async (e) => {
-        e.preventDefault();
-        const colRef = getActiveEntriesCollectionRef();
-        if (!colRef || !currentUser) {
-          showToast("You must be signed in to save entries to Cloud Firestore.", "error");
-          return;
-        }
-
-        const supermarket = document.getElementById("supermarketSelect")?.value.trim();
-        const productName = document.getElementById("productNameInput")?.value.trim();
-        const price = parseFloat(document.getElementById("productPriceInput")?.value || "0");
-        const packageAmount = parseFloat(document.getElementById("packageAmountInput")?.value || "0");
-        const unitTag = document.getElementById("unitTagSelect")?.value || "pcs";
-        const servingAmount = parseFloat(document.getElementById("servingAmountInput")?.value || "0");
-        const notes = document.getElementById("notesInput")?.value.trim() || "";
-        const editingId = document.getElementById("editingEntryId")?.value.trim();
-
-        if (!supermarket || !productName || price <= 0 || packageAmount <= 0 || servingAmount <= 0) {
-          showToast("Please fill in all required fields with valid numbers.", "error");
-          return;
-        }
-
-        const unitCost = price / packageAmount;
-        const servingCost = unitCost * servingAmount;
-        const docId = editingId || `entry_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-        const existingItem = editingId ? allEntries.find((x) => x.id === editingId) : null;
-
-        const creatorName = currentUser.isAnonymous
-          ? "Guest Researcher"
-          : (currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Researcher"));
-
-        const payload = {
-          supermarket,
-          productName,
-          price,
-          packageAmount,
-          unitTag,
-          servingAmount,
-          unitCost,
-          servingCost,
-          notes,
-          photoDataUrl: currentPhotoDataUrl || "",
-          createdByUid: existingItem?.createdByUid || currentUser.uid,
-          createdByName: existingItem?.createdByName || creatorName,
-          createdAt: existingItem?.createdAt || Date.now(),
-          updatedAt: Date.now()
-        };
-
-        const submitBtn = document.getElementById("submitEntryBtn");
-        if (submitBtn) submitBtn.disabled = true;
-
-        try {
-          await setDoc(doc(colRef, docId), payload);
-          showToast(editingId ? "Cloud entry updated!" : "Saved & synced to Cloud Firestore!", "success");
-          resetEntryForm();
-        } catch (err) {
-          console.error("Firestore save error:", err);
-          if (err?.code === "permission-denied") {
-            showToast("Permission denied. Check your Firestore Security Rules in Firebase Console.", "error");
-          } else {
-            showToast("Save failed: " + (err?.message || "Unable to write to Firestore"), "error");
-          }
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
-        }
-      });
-
-      // Filter & Search Listeners
-      ["searchInput", "filterSupermarketSelect", "sortSelect"].forEach((id) => {
-        bindEvent(id, "input", renderEntriesAndStats);
-        bindEvent(id, "change", renderEntriesAndStats);
+        showToast("CSV report exported!", "success");
       });
 
       // Firebase Config Modal Controls
-      function openFirebaseConfigModal() {
+      function openConfigModal() {
         const modal = document.getElementById("firebaseConfigModal");
         const textarea = document.getElementById("customConfigTextarea");
+        const saved = readSavedConfig();
         if (textarea) {
-          textarea.value = getSavedCustomConfigRaw();
+          textarea.value = saved || (MY_FIREBASE_CONFIG ? JSON.stringify(MY_FIREBASE_CONFIG, null, 2) : "");
         }
         if (modal) {
           modal.classList.remove("hidden");
@@ -3271,7 +2197,7 @@ service cloud.firestore {
         }
       }
 
-      function closeFirebaseConfigModal() {
+      function closeConfigModal() {
         const modal = document.getElementById("firebaseConfigModal");
         if (modal) {
           modal.classList.add("hidden");
@@ -3279,41 +2205,50 @@ service cloud.firestore {
         }
       }
 
-      bindEvent("openConfigHeaderBtn", "click", openFirebaseConfigModal);
-      bindEvent("bannerOpenConfigBtn", "click", openFirebaseConfigModal);
-      bindEvent("closeConfigModalBtn", "click", closeFirebaseConfigModal);
-      bindEvent("cancelConfigBtn", "click", closeFirebaseConfigModal);
+      bindEvent("openConfigHeaderBtn", "click", openConfigModal);
+      bindEvent("bannerOpenConfigBtn", "click", openConfigModal);
+      bindEvent("closeConfigModalBtn", "click", closeConfigModal);
+      bindEvent("cancelConfigBtn", "click", closeConfigModal);
 
       bindEvent("saveCustomConfigBtn", "click", async () => {
-        const raw = document.getElementById("customConfigTextarea")?.value.trim();
-        if (!raw) {
-          showToast("Please paste your firebaseConfig object first.", "error");
-          return;
-        }
+        const raw = document.getElementById("customConfigTextarea")?.value || "";
         try {
-          const parsed = parseFlexibleFirebaseConfig(raw);
-          saveCustomConfigRaw(JSON.stringify(parsed, null, 2));
-          closeFirebaseConfigModal();
-          showAuthError("");
-          showToast(`Connecting to ${parsed.projectId}...`, "info");
-          await bootFirebaseConnection();
+          const parsed = parseFirebaseConfigInput(raw);
+          if (!parsed) {
+            showToast("Please paste your Firebase configuration object.", "error");
+            return;
+          }
+          writeSavedConfig(JSON.stringify(parsed));
+          closeConfigModal();
+          showToast("Firebase config saved! Reconnecting...", "success");
+          await bootFirebase();
         } catch (err) {
-          showToast(err.message || "Invalid Firebase config format.", "error");
+          showToast(err?.message || "Invalid Firebase config format.", "error");
         }
       });
 
       bindEvent("resetDefaultConfigBtn", "click", async () => {
-        saveCustomConfigRaw("");
+        writeSavedConfig(null);
         const textarea = document.getElementById("customConfigTextarea");
         if (textarea) textarea.value = "";
-        closeFirebaseConfigModal();
-        showAuthError("");
-        await bootFirebaseConnection();
+        closeConfigModal();
+        showToast("Reset to default config.", "info");
+        await bootFirebase();
       });
 
-      // Start Firebase connection on load
-      updateLiveCostBreakdown();
-      bootFirebaseConnection();
+      // HTML Escape Helper
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Initialize UI & Boot Firebase
+      updateLiveCosting();
+      bootFirebase();
     }
 
     if (document.readyState === "loading") {
