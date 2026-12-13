@@ -569,7 +569,8 @@
                   Price per 1 <span id="liveUnitTag1">pcs</span>
                 </div>
                 <div id="liveUnitCost" class="text-base sm:text-lg font-extrabold text-[#2C221E] mt-1">
-                  RM 0.0000
+                  RM 0.00
+                  
                 </div>
                 <div id="liveUnitFormula" class="text-[10px] text-stone-400 mt-0.5 truncate">
                   Price &divide; Pack Qty
@@ -1433,7 +1434,7 @@
         if (srvFormulaEl) srvFormulaEl.textContent = `RM ${unitCost.toFixed(4)} × ${validServing} ${unit}`;
         if (statusEl) statusEl.textContent = "Live calculated";
       } else {
-        if (unitCostEl) unitCostEl.textContent = "RM 0.0000";
+        if (unitCostEl) unitCostEl.textContent = "RM 0.00";
         if (unitFormulaEl) unitFormulaEl.textContent = "Price ÷ Pack Qty";
         if (srvCostEl) srvCostEl.textContent = "RM 0.00";
         if (srvFormulaEl) srvFormulaEl.textContent = "Unit Cost × Serving";
