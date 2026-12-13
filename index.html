@@ -898,7 +898,14 @@
     // ===================================================================
     // PASTE YOUR FIREBASE CONFIG HERE (Replace `null` with { apiKey: ... }):
     // ===================================================================
-    const MY_FIREBASE_CONFIG = null;
+    const MY_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyYourActualApiKeyHere",
+  authDomain: "your-project-id.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-project-id.firebasestorage.app",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abcdef123456"
+};
 
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 // ... existing code ... -->
